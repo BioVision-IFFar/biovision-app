@@ -4,7 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import br.edu.iffar.biovision.data.local.audio.SavedAudioRepository
-import br.edu.iffar.biovision.data.local.AccountStorage
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -16,7 +16,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class SavedAudiosViewModel(application: Application) : AndroidViewModel(application) {
-    private fun repository() = SavedAudioRepository(AccountStorage.filesDir(getApplication()))
+    private fun repository() = SavedAudioRepository(
+        BioVisionStorage.filesDir(getApplication()),
+        BioVisionStorage.crypto(getApplication())
+    )
     private var records = emptyList<SavedAudioUiModel>()
     private var query = ""
     private var newestFirst = true

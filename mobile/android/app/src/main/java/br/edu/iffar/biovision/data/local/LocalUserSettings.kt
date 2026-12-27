@@ -1,51 +1,87 @@
 package br.edu.iffar.biovision.data.local
 
 import android.content.Context
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
+import br.edu.iffar.biovision.data.local.storage.LocalSettingsData
 
+/**
+ * Local user settings persisted encrypted at rest in biovision/catalogo/user_settings.enc.
+ */
 class LocalUserSettings(private val context: Context) {
-    private val prefs = context.applicationContext.getSharedPreferences("biovision_local_user", Context.MODE_PRIVATE)
+    private val store get() = BioVisionStorage.settingsStore(context)
 
-    fun name(): String? = prefs.getString("name", null)?.takeIf { it.isNotBlank() }
+    fun snapshot(): LocalSettingsData = store.load()
+
+    fun restore(data: LocalSettingsData) {
+        store.save(data)
+    }
+
+    fun name(): String? = store.load().name?.takeIf { it.isNotBlank() }
 
     fun saveName(value: String) {
         val name = value.trim().replace(Regex("\\s+"), " ")
         require(name.isNotEmpty() && name.length <= 50)
-        prefs.edit().putString("name", name).apply()
+        store.update { it.copy(name = name) }
     }
 
-    fun storageKey(): String? = prefs.getString("storage_key", null)
+    fun storageKey(): String? = store.load().storageKey?.takeIf { it.isNotBlank() }
 
     fun saveStorageKey(value: String) {
-        prefs.edit().putString("storage_key", value).commit()
+        store.update { it.copy(storageKey = value) }
     }
 
-    fun language(): String = prefs.getString("language", "pt") ?: "pt"
+    fun language(): String = store.load().language.ifBlank { "pt" }
 
     fun saveLanguage(value: String) {
-        prefs.edit().putString("language", value.trim().lowercase()).apply()
+        store.update { it.copy(language = value.trim().lowercase().ifBlank { "pt" }) }
     }
 
     fun hasAcceptedTerms(): Boolean = runCatching {
-        prefs.getString("terms_revision", null) == TermsDocuments.load(context, language()).revision
+        val current = store.load()
+        current.termsRevision == TermsDocuments.load(context, current.language.ifBlank { "pt" }).revision
     }.getOrDefault(false)
 
     fun acceptTerms(revision: String) {
-        prefs.edit().putBoolean("terms_accepted", true)
-            .putString("terms_revision", revision).putLong("terms_accepted_at", System.currentTimeMillis()).apply()
+        store.update {
+            it.copy(
+                termsAccepted = true,
+                termsRevision = revision,
+                termsAcceptedAtMillis = System.currentTimeMillis()
+            )
+        }
     }
 
     fun saveTermsAccepted(accepted: Boolean) {
-        if (accepted) acceptTerms(TermsDocuments.load(context, language()).revision)
-        else prefs.edit().putBoolean("terms_accepted", false).remove("terms_revision").apply()
+        if (accepted) {
+            acceptTerms(TermsDocuments.load(context, language()).revision)
+        } else {
+            store.update {
+                it.copy(
+                    termsAccepted = false,
+                    termsRevision = null,
+                    termsAcceptedAtMillis = null
+                )
+            }
+        }
     }
 
-    fun hasSeenAirTutorial(): Boolean = prefs.getBoolean("air_tutorial_seen", false)
+    fun hasSeenAirTutorial(): Boolean = store.load().airTutorialSeen
 
     fun markAirTutorialSeen() {
-        prefs.edit().putBoolean("air_tutorial_seen", true).apply()
+        store.update { it.copy(airTutorialSeen = true) }
+    }
+
+    fun setAirTutorialSeen(seen: Boolean) {
+        store.update { it.copy(airTutorialSeen = seen) }
+    }
+
+    fun hasAskedNotificationPermission(): Boolean = store.load().notificationPermissionAsked
+
+    fun markNotificationPermissionAsked() {
+        store.update { it.copy(notificationPermissionAsked = true) }
     }
 
     fun clear() {
-        prefs.edit().clear().commit()
+        store.clear()
     }
 }

@@ -1,6 +1,7 @@
 package br.edu.iffar.biovision.data.local.model
 
 import android.content.Context
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -75,7 +76,7 @@ enum class AiModel(
 
 class ModelDownloadManager(private val context: Context) {
     private val scope = CoroutineScope(Dispatchers.IO)
-    private val modelsFolder = File(context.filesDir, "models")
+    private val modelsFolder get() = BioVisionStorage.modelsDir(context)
 
     private val _states = mutableMapOf<String, MutableStateFlow<ModelDownloadState>>()
 

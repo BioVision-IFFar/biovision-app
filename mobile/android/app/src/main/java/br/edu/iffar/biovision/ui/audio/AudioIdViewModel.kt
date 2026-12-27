@@ -18,7 +18,7 @@ import br.edu.iffar.biovision.data.local.audio.WavRecorder
 import br.edu.iffar.biovision.data.local.audio.AudioFileDecoder
 import android.net.Uri
 import br.edu.iffar.biovision.BioVisionApplication
-import br.edu.iffar.biovision.data.local.AccountStorage
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
@@ -372,7 +372,10 @@ class AudioIdViewModel(
                 locationJob?.join()
                 val recordingLocation = _state.value.locationName
                 val saved = withContext(Dispatchers.IO) {
-                    SavedAudioRepository(AccountStorage.filesDir(appContext)).save(source, snapshot.recognitions, recordingLocation)
+                    SavedAudioRepository(
+                        BioVisionStorage.filesDir(appContext),
+                        BioVisionStorage.crypto(appContext)
+                    ).save(source, snapshot.recognitions, recordingLocation)
                 }
                 _state.value = _state.value.copy(
                     savedFile = saved.file,

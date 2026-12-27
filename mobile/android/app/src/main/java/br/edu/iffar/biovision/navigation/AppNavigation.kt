@@ -38,7 +38,9 @@ import br.edu.iffar.biovision.ui.home.HomeViewModel
 import br.edu.iffar.biovision.ui.main.MainScreen
 import br.edu.iffar.biovision.ui.photo.PhotoDetailScreen
 import br.edu.iffar.biovision.ui.photo.SavedPhotosScreen
+import br.edu.iffar.biovision.ui.settings.ContributeImageScreen
 import br.edu.iffar.biovision.ui.settings.LocalNameScreen
+import br.edu.iffar.biovision.ui.settings.ReportImageScreen
 import br.edu.iffar.biovision.ui.settings.SettingsScreen
 import br.edu.iffar.biovision.ui.settings.TermsScreen
 import br.edu.iffar.biovision.ui.settings.LicensesScreen
@@ -56,6 +58,8 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Notifications : Screen("notifications")
     object Settings : Screen("settings")
+    object ContributeImage : Screen("contribute_image")
+    object ReportImage : Screen("report_image")
     object SpeciesGallery : Screen("species_gallery")
     object SavedAudios : Screen("saved_audios")
     object AudioDetail : Screen("audio_detail/{audioId}") {
@@ -231,16 +235,34 @@ fun AppNavigation(notificationId: String? = null, onNotificationHandled: () -> U
 
         composable(Screen.Settings.route) {
             SettingsScreen(
+                onOpenContributeImage = { navController.navigate(Screen.ContributeImage.route) },
+                onOpenReportImage = { navController.navigate(Screen.ReportImage.route) },
                 onOpenTerms = { navController.navigate("terms_readonly") },
                 onOpenLicenses = { navController.navigate("licenses") },
                 onOpenTutorial = { navController.navigate("tutorial_review") },
                 onNavigateBack = { navController.popBackStack() },
                 onNameChanged = { homeViewModel.refreshUser(navController.context) },
+                onCatalogImported = {
+                    homeViewModel.refreshUser(navController.context)
+                    homeViewModel.refreshStatistics(navController.context)
+                },
                 onDataCleared = {
                     navController.navigate(Screen.LocalName.route) {
                         popUpTo(Screen.Home.route) { inclusive = true }
                     }
                 }
+            )
+        }
+
+        composable(Screen.ContributeImage.route) {
+            ContributeImageScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.ReportImage.route) {
+            ReportImageScreen(
+                onNavigateBack = { navController.popBackStack() }
             )
         }
 

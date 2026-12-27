@@ -45,8 +45,8 @@ class ModelsModeTransitionTest {
         LocalUserSettings(context).markAirTutorialSeen()
     }
     @After fun restoreTutorialSetting() {
-        InstrumentationRegistry.getInstrumentation().targetContext.getSharedPreferences("biovision_local_user", 0)
-            .edit().putBoolean("air_tutorial_seen", originalTutorialSeen).commit()
+        LocalUserSettings(InstrumentationRegistry.getInstrumentation().targetContext)
+            .setAirTutorialSeen(originalTutorialSeen)
     }
 
     @Test fun revealChangesOnlyTheModeAndReturnsToTheOriginalControls() = checkTransition(360, 1f)

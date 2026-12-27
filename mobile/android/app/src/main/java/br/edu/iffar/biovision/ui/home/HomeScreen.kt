@@ -66,12 +66,12 @@ fun HomeContent(
             ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val requested = mutableListOf<String>()
         if (!hasPermission) requested.addAll(listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-        val preferences = context.getSharedPreferences("notification_permission", android.content.Context.MODE_PRIVATE)
+        val localSettings = br.edu.iffar.biovision.data.local.LocalUserSettings(context)
         if (android.os.Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
-            !preferences.getBoolean("asked", false)) {
+            !localSettings.hasAskedNotificationPermission()) {
             requested.add(Manifest.permission.POST_NOTIFICATIONS)
-            preferences.edit().putBoolean("asked", true).apply()
+            localSettings.markNotificationPermissionAsked()
         }
         if (requested.isNotEmpty()) permissionLauncher.launch(requested.toTypedArray())
     }

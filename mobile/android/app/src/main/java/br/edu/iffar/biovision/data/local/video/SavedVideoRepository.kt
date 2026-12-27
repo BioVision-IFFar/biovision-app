@@ -2,9 +2,13 @@ package br.edu.iffar.biovision.data.local.video
 
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
-import br.edu.iffar.biovision.data.local.photo.PhotoRecognition
-import com.google.gson.Gson
 import br.edu.iffar.biovision.data.local.air.AirCount
+import br.edu.iffar.biovision.data.local.photo.PhotoRecognition
+import br.edu.iffar.biovision.data.local.security.EncryptedFileStore
+import br.edu.iffar.biovision.data.local.security.LocalCrypto
+import br.edu.iffar.biovision.data.local.security.PassthroughLocalCrypto
+import br.edu.iffar.biovision.data.local.storage.StorageLayout
+import com.google.gson.Gson
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
@@ -24,11 +28,15 @@ data class SavedVideoRecord(
 }
 
 /**
- * Gerencia os registros de vídeos salvos em disco (MP4 + JPG miniatura + JSON de metadados).
+ * Gerencia os registros de vídeos salvos em disco (MP4 + JPG miniatura + metadados protegidos .meta.enc).
  */
-class SavedVideoRepository(private val filesDir: File) {
-    private val root = File(filesDir, "video_records")
+class SavedVideoRepository(
+    private val filesDir: File,
+    private val crypto: LocalCrypto = PassthroughLocalCrypto
+) {
+    private val root = File(filesDir, StorageLayout.VIDEO_RECORDS_DIR)
     private val gson = Gson()
+    private val encryptedStore = EncryptedFileStore(crypto)
 
     private data class Metadata(
         val createdAt: Long,
@@ -46,12 +54,13 @@ class SavedVideoRepository(private val filesDir: File) {
         val uniqueId = UUID.randomUUID()
         val destination = File(folder, "biovision_video_${now}_${uniqueId}.mp4")
         val thumbnailFile = File(folder, "biovision_video_${now}_${uniqueId}_thumb.jpg")
-        val metadataFile = File(folder, "${destination.nameWithoutExtension}.json")
+        val recordId = destination.nameWithoutExtension
+        val metadataFile = metadataTargetFile(folder, recordId)
 
         try {
             source.copyTo(destination, overwrite = true)
             generateThumbnail(destination, thumbnailFile)
-            metadataFile.writeText(gson.toJson(Metadata(now, recognitions, locationName, airCount)))
+            writeMetadata(metadataFile, recordId, Metadata(now, recognitions, locationName, airCount))
         } catch (exception: Exception) {
             destination.delete()
             thumbnailFile.delete()
@@ -66,9 +75,7 @@ class SavedVideoRepository(private val filesDir: File) {
         return root.walkTopDown()
             .filter { it.isFile && it.extension.equals("mp4", ignoreCase = true) && it.length() > 0 }
             .map { file ->
-                val metadata = runCatching {
-                    gson.fromJson(File(file.parentFile, "${file.nameWithoutExtension}.json").readText(), Metadata::class.java)
-                }.getOrNull()
+                val metadata = readMetadata(file.parentFile, file.nameWithoutExtension)
                 val thumb = File(file.parentFile, "${file.nameWithoutExtension}_thumb.jpg").takeIf { it.isFile && it.length() > 0 }
                 SavedVideoRecord(file, thumb, metadata?.createdAt ?: file.lastModified(), metadata?.recognitions.orEmpty(), metadata?.locationName, metadata?.airCount)
             }
@@ -83,14 +90,51 @@ class SavedVideoRepository(private val filesDir: File) {
         val videoDeleted = record.file.delete()
         val thumbFile = File(record.file.parentFile, "${record.file.nameWithoutExtension}_thumb.jpg")
         if (thumbFile.exists()) thumbFile.delete()
+        val encFile = File(record.file.parentFile, "${record.file.nameWithoutExtension}.${StorageLayout.ENCRYPTED_METADATA_EXTENSION}")
         val jsonFile = File(record.file.parentFile, "${record.file.nameWithoutExtension}.json")
+        val encDeleted = if (encFile.exists()) encFile.delete() else true
         val jsonDeleted = if (jsonFile.exists()) jsonFile.delete() else true
-        return videoDeleted || jsonDeleted
+        return videoDeleted || encDeleted || jsonDeleted
+    }
+
+    private fun metadataTargetFile(folder: File, recordId: String): File =
+        if (crypto === PassthroughLocalCrypto) {
+            File(folder, "$recordId.json")
+        } else {
+            File(folder, "$recordId.${StorageLayout.ENCRYPTED_METADATA_EXTENSION}")
+        }
+
+    private fun writeMetadata(file: File, recordId: String, metadata: Metadata) {
+        val json = gson.toJson(metadata)
+        if (crypto === PassthroughLocalCrypto) {
+            file.writeText(json)
+        } else {
+            encryptedStore.writeText(file, json, StorageLayout.videoMetadataAad(recordId))
+        }
+    }
+
+    private fun readMetadata(folder: File?, recordId: String): Metadata? {
+        if (folder == null) return null
+        val encFile = File(folder, "$recordId.${StorageLayout.ENCRYPTED_METADATA_EXTENSION}")
+        if (encFile.isFile) {
+            return runCatching {
+                val json = encryptedStore.readText(encFile, StorageLayout.videoMetadataAad(recordId), allowLegacyPlaintext = false)
+                json?.let { gson.fromJson(it, Metadata::class.java) }
+            }.getOrNull()
+        }
+        val legacyJson = File(folder, "$recordId.json")
+        if (legacyJson.isFile) {
+            return runCatching {
+                gson.fromJson(legacyJson.readText(), Metadata::class.java)
+            }.getOrNull()
+        }
+        return null
     }
 
     private fun generateThumbnail(videoFile: File, outputFile: File) {
-        val retriever = MediaMetadataRetriever()
+        var retriever: MediaMetadataRetriever? = null
         try {
+            retriever = MediaMetadataRetriever()
             retriever.setDataSource(videoFile.absolutePath)
             val bitmap = retriever.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
                 ?: retriever.frameAtTime
@@ -100,12 +144,12 @@ class SavedVideoRepository(private val filesDir: File) {
                 }
                 bitmap.recycle()
             }
-        } catch (_: Exception) {
-            // Se falhar na geração de thumbnail, o vídeo continua salvo
+        } catch (_: Throwable) {
+            // Se falhar na geração de thumbnail (ou em ambiente JVM), o vídeo continua salvo
         } finally {
             try {
-                retriever.release()
-            } catch (_: Exception) {}
+                retriever?.release()
+            } catch (_: Throwable) {}
         }
     }
 }

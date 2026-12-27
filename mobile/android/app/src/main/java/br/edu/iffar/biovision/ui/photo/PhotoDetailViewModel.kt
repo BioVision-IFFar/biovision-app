@@ -4,8 +4,8 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import br.edu.iffar.biovision.BioVisionApplication
-import br.edu.iffar.biovision.data.local.AccountStorage
 import br.edu.iffar.biovision.data.local.photo.SavedPhotoRepository
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import br.edu.iffar.biovision.data.local.video.SavedVideoRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,8 +18,14 @@ import java.util.Date
 import java.util.Locale
 
 class PhotoDetailViewModel(application: Application) : AndroidViewModel(application) {
-    private fun photoRepository() = SavedPhotoRepository(AccountStorage.filesDir(getApplication()))
-    private fun videoRepository() = SavedVideoRepository(AccountStorage.filesDir(getApplication()))
+    private fun photoRepository() = SavedPhotoRepository(
+        BioVisionStorage.filesDir(getApplication()),
+        BioVisionStorage.crypto(getApplication())
+    )
+    private fun videoRepository() = SavedVideoRepository(
+        BioVisionStorage.filesDir(getApplication()),
+        BioVisionStorage.crypto(getApplication())
+    )
 
     private val _photoInfo = MutableStateFlow<SavedPhotoUiModel?>(null)
     val photoInfo: StateFlow<SavedPhotoUiModel?> = _photoInfo.asStateFlow()

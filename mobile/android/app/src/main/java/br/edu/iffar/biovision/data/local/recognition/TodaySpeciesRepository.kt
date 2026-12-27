@@ -2,11 +2,14 @@ package br.edu.iffar.biovision.data.local.recognition
 
 import android.content.Context
 import br.edu.iffar.biovision.BioVisionApplication
-import br.edu.iffar.biovision.data.local.AccountStorage
 import br.edu.iffar.biovision.data.local.audio.BirdNetRecognition
 import br.edu.iffar.biovision.data.local.audio.SavedAudioRepository
-import br.edu.iffar.biovision.data.local.photo.SavedPhotoRepository
 import br.edu.iffar.biovision.data.local.discovery.UserSpeciesDiscovery
+import br.edu.iffar.biovision.data.local.photo.SavedPhotoRepository
+import br.edu.iffar.biovision.data.local.security.EncryptedFileStore
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
+import br.edu.iffar.biovision.data.local.storage.StorageLayout
+import br.edu.iffar.biovision.data.local.video.SavedVideoRepository
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
@@ -74,36 +77,23 @@ class TodaySpeciesRepository(private val context: Context) {
         }
     }
 
-    private fun candidateStorageDirs(): Set<File> {
-        val dirs = linkedSetOf<File>()
-        runCatching { dirs.add(AccountStorage.filesDir(context)) }
-        runCatching { dirs.add(context.applicationContext.filesDir) }
-        runCatching {
-            val accountsRoot = File(context.applicationContext.filesDir, "accounts")
-            if (accountsRoot.isDirectory) {
-                accountsRoot.listFiles()?.filter { it.isDirectory }?.let { dirs.addAll(it) }
-            }
-        }
-        return dirs
-    }
-
     private fun buildStatistics(now: Long): TodaySpeciesStatistics {
+        val layout = BioVisionStorage.layout(context)
+        val crypto = BioVisionStorage.crypto(context)
         val events = buildList {
-            for (dir in candidateStorageDirs()) {
-                SavedPhotoRepository(dir).all().forEach { record ->
-                    record.recognitions.forEach { recognition ->
-                        add(Registration(record.createdAt, recognition.scientificName, recognition.commonName))
-                    }
+            SavedPhotoRepository(layout.filesDir, crypto).all().forEach { record ->
+                record.recognitions.forEach { recognition ->
+                    add(Registration(record.createdAt, recognition.scientificName, recognition.commonName))
                 }
-                br.edu.iffar.biovision.data.local.video.SavedVideoRepository(dir).all().forEach { record ->
-                    record.recognitions.forEach { recognition ->
-                        add(Registration(record.createdAt, recognition.scientificName, recognition.commonName))
-                    }
+            }
+            SavedVideoRepository(layout.filesDir, crypto).all().forEach { record ->
+                record.recognitions.forEach { recognition ->
+                    add(Registration(record.createdAt, recognition.scientificName, recognition.commonName))
                 }
-                SavedAudioRepository(dir).all().forEach { record ->
-                    record.recognitions.forEach { recognition ->
-                        add(Registration(record.createdAt, recognition.scientificName, recognition.displayName))
-                    }
+            }
+            SavedAudioRepository(layout.filesDir, crypto).all().forEach { record ->
+                record.recognitions.forEach { recognition ->
+                    add(Registration(record.createdAt, recognition.scientificName, recognition.displayName))
                 }
             }
         }.filter { it.scientificName.isNotBlank() }
@@ -148,46 +138,89 @@ class TodaySpeciesRepository(private val context: Context) {
     private suspend fun buildFoundSpecies(): List<FoundSpecies> {
         val app = context.applicationContext as? BioVisionApplication
         val speciesDao = app?.speciesRepository
+        val layout = BioVisionStorage.layout(context)
+        val crypto = BioVisionStorage.crypto(context)
+        val encryptedStore = EncryptedFileStore(crypto)
         val rawList = mutableListOf<FoundSpecies>()
-        val candidateDirs = candidateStorageDirs()
 
-        // 1. Saved Photos from all candidate directories
-        for (dir in candidateDirs) {
-            SavedPhotoRepository(dir).all().forEach { record ->
-                record.recognitions.forEach { rec ->
-                    if (rec.scientificName.isNotBlank()) {
-                        rawList.add(
-                            FoundSpecies(
-                                id = "photo_${record.id}_${rec.scientificName}",
-                                scientificName = rec.scientificName,
-                                commonName = rec.commonName.ifBlank { rec.scientificName },
-                                imageUrl = rec.imageUrl,
-                                localPhotoFile = record.file.takeIf { it.isFile && it.length() > 0 },
-                                locationName = record.locationName,
-                                createdAt = record.createdAt,
-                                sourceType = "image"
-                            )
+        // 1. Saved Photos
+        SavedPhotoRepository(layout.filesDir, crypto).all().forEach { record ->
+            record.recognitions.forEach { rec ->
+                if (rec.scientificName.isNotBlank()) {
+                    rawList.add(
+                        FoundSpecies(
+                            id = "photo_${record.id}_${rec.scientificName}",
+                            scientificName = rec.scientificName,
+                            commonName = rec.commonName.ifBlank { rec.scientificName },
+                            imageUrl = rec.imageUrl,
+                            localPhotoFile = record.file.takeIf { it.isFile && it.length() > 0 },
+                            locationName = record.locationName,
+                            createdAt = record.createdAt,
+                            sourceType = "image"
                         )
-                    }
+                    )
                 }
             }
         }
 
-        // 2. Saved Audios from all candidate directories
-        for (dir in candidateDirs) {
-            SavedAudioRepository(dir).all().forEach { record ->
-                record.recognitions.forEach { rec ->
-                    if (rec.scientificName.isNotBlank()) {
+        // 2. Saved Audios
+        SavedAudioRepository(layout.filesDir, crypto).all().forEach { record ->
+            record.recognitions.forEach { rec ->
+                if (rec.scientificName.isNotBlank()) {
+                    rawList.add(
+                        FoundSpecies(
+                            id = "audio_${record.id}_${rec.scientificName}",
+                            scientificName = rec.scientificName,
+                            commonName = rec.displayName.ifBlank { rec.scientificName },
+                            imageUrl = rec.imageUrl,
+                            localPhotoFile = null,
+                            locationName = record.locationName,
+                            createdAt = record.createdAt,
+                            sourceType = "audio"
+                        )
+                    )
+                }
+            }
+        }
+
+        // 3. Saved Videos
+        SavedVideoRepository(layout.filesDir, crypto).all().forEach { record ->
+            record.recognitions.forEach { rec ->
+                if (rec.scientificName.isNotBlank()) {
+                    rawList.add(
+                        FoundSpecies(
+                            id = "video_${record.id}_${rec.scientificName}",
+                            scientificName = rec.scientificName,
+                            commonName = rec.commonName.ifBlank { rec.scientificName },
+                            imageUrl = rec.imageUrl,
+                            localPhotoFile = (record.thumbnailFile ?: record.file).takeIf { it.isFile && it.length() > 0 },
+                            locationName = record.locationName,
+                            createdAt = record.createdAt,
+                            sourceType = "video"
+                        )
+                    )
+                }
+            }
+        }
+
+        // 4. User Discoveries from encrypted catalog file
+        if (layout.discoveriesFile.isFile) {
+            runCatching {
+                val json = encryptedStore.readText(layout.discoveriesFile, StorageLayout.AAD_DISCOVERIES, allowLegacyPlaintext = true)
+                val type = object : TypeToken<List<UserSpeciesDiscovery>>() {}.type
+                val discoveries = json?.let { gson.fromJson<List<UserSpeciesDiscovery>>(it, type) }.orEmpty()
+                discoveries.forEach { disc ->
+                    if (disc.scientificName.isNotBlank()) {
                         rawList.add(
                             FoundSpecies(
-                                id = "audio_${record.id}_${rec.scientificName}",
-                                scientificName = rec.scientificName,
-                                commonName = rec.displayName.ifBlank { rec.scientificName },
-                                imageUrl = rec.imageUrl,
+                                id = "discovery_${disc.scientificName}",
+                                scientificName = disc.scientificName,
+                                commonName = disc.commonName.ifBlank { disc.scientificName },
+                                imageUrl = null,
                                 localPhotoFile = null,
-                                locationName = record.locationName,
-                                createdAt = record.createdAt,
-                                sourceType = "audio"
+                                locationName = disc.locationName,
+                                createdAt = disc.firstObservedAtMillis,
+                                sourceType = disc.sources.lastOrNull()?.sourceType ?: "discovery"
                             )
                         )
                     }
@@ -195,56 +228,7 @@ class TodaySpeciesRepository(private val context: Context) {
             }
         }
 
-        // 3. Saved Videos from all candidate directories
-        for (dir in candidateDirs) {
-            br.edu.iffar.biovision.data.local.video.SavedVideoRepository(dir).all().forEach { record ->
-                record.recognitions.forEach { rec ->
-                    if (rec.scientificName.isNotBlank()) {
-                        rawList.add(
-                            FoundSpecies(
-                                id = "video_${record.id}_${rec.scientificName}",
-                                scientificName = rec.scientificName,
-                                commonName = rec.commonName.ifBlank { rec.scientificName },
-                                imageUrl = rec.imageUrl,
-                                localPhotoFile = (record.thumbnailFile ?: record.file).takeIf { it.isFile && it.length() > 0 },
-                                locationName = record.locationName,
-                                createdAt = record.createdAt,
-                                sourceType = "video"
-                            )
-                        )
-                    }
-                }
-            }
-        }
-
-        // 3. User Discoveries from disk
-        for (dir in candidateDirs) {
-            val discoveriesFile = File(dir, "user_species_discoveries.json")
-            if (discoveriesFile.isFile) {
-                runCatching {
-                    val type = object : TypeToken<List<UserSpeciesDiscovery>>() {}.type
-                    val discoveries = gson.fromJson<List<UserSpeciesDiscovery>>(discoveriesFile.readText(), type).orEmpty()
-                    discoveries.forEach { disc ->
-                        if (disc.scientificName.isNotBlank()) {
-                            rawList.add(
-                                FoundSpecies(
-                                    id = "discovery_${disc.scientificName}",
-                                    scientificName = disc.scientificName,
-                                    commonName = disc.commonName.ifBlank { disc.scientificName },
-                                    imageUrl = null,
-                                    localPhotoFile = null,
-                                    locationName = disc.locationName,
-                                    createdAt = disc.firstObservedAtMillis,
-                                    sourceType = disc.sources.lastOrNull()?.sourceType ?: "discovery"
-                                )
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // 4. Live User Discoveries from memory
+        // 5. Live User Discoveries from memory
         app?.userDiscoveryRepository?.discoveries?.value?.forEach { disc ->
             if (disc.scientificName.isNotBlank()) {
                 rawList.add(
@@ -262,34 +246,36 @@ class TodaySpeciesRepository(private val context: Context) {
             }
         }
 
-        // 5. Recognition history from disk
-        for (dir in candidateDirs) {
-            val historyFile = File(dir, "recognition_history.json")
-            if (historyFile.isFile) {
-                runCatching {
-                    val type = object : TypeToken<List<BirdNetRecognition>>() {}.type
-                    val history = gson.fromJson<List<BirdNetRecognition>>(historyFile.readText(), type).orEmpty()
-                    history.forEachIndexed { index, rec ->
-                        if (rec.scientificName.isNotBlank()) {
-                            rawList.add(
-                                FoundSpecies(
-                                    id = "history_${rec.scientificName}_$index",
-                                    scientificName = rec.scientificName,
-                                    commonName = rec.displayName.ifBlank { rec.scientificName },
-                                    imageUrl = rec.imageUrl,
-                                    localPhotoFile = null,
-                                    locationName = null,
-                                    createdAt = System.currentTimeMillis() - (index * 60_000L),
-                                    sourceType = rec.sourceType ?: "history"
-                                )
+        // 6. Recognition history from encrypted catalog file
+        if (layout.recognitionHistoryFile.isFile) {
+            runCatching {
+                val json = encryptedStore.readText(
+                    layout.recognitionHistoryFile,
+                    StorageLayout.AAD_RECOGNITION_HISTORY,
+                    allowLegacyPlaintext = true
+                )
+                val type = object : TypeToken<List<BirdNetRecognition>>() {}.type
+                val history = json?.let { gson.fromJson<List<BirdNetRecognition>>(it, type) }.orEmpty()
+                history.forEachIndexed { index, rec ->
+                    if (rec.scientificName.isNotBlank()) {
+                        rawList.add(
+                            FoundSpecies(
+                                id = "history_${rec.scientificName}_$index",
+                                scientificName = rec.scientificName,
+                                commonName = rec.displayName.ifBlank { rec.scientificName },
+                                imageUrl = rec.imageUrl,
+                                localPhotoFile = null,
+                                locationName = null,
+                                createdAt = System.currentTimeMillis() - (index * 60_000L),
+                                sourceType = rec.sourceType ?: "history"
                             )
-                        }
+                        )
                     }
                 }
             }
         }
 
-        // 6. Group by normalized scientific name and resolve catalog details
+        // 7. Group by normalized scientific name and resolve catalog details
         val grouped = rawList.groupBy { it.scientificName.normalized() }
 
         val resolvedList = grouped.values.map { itemsForSpecies ->

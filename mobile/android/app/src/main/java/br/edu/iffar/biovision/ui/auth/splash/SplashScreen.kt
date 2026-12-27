@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.sp
 import br.edu.iffar.biovision.data.local.AccountStorage
 import br.edu.iffar.biovision.data.local.LocalUserSettings
 import br.edu.iffar.biovision.data.local.SessionManager
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 
 import kotlinx.coroutines.delay
 
@@ -30,8 +31,11 @@ fun SplashScreen(
     val localUser = androidx.compose.runtime.remember { LocalUserSettings(context) }
 
     LaunchedEffect(Unit) {
-        AccountStorage.accountKey(context)
-        SessionManager(context).clearSession()
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            BioVisionStorage.ensureInitialized(context)
+            AccountStorage.accountKey(context)
+            SessionManager(context).clearSession()
+        }
         delay(2_000L)
         val accepted = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { localUser.hasAcceptedTerms() }
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {

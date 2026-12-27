@@ -1,8 +1,11 @@
 package br.edu.iffar.biovision.data.local.notifications
 
 import android.content.Context
-import android.util.AtomicFile
-import br.edu.iffar.biovision.data.local.AccountStorage
+import br.edu.iffar.biovision.data.local.air.AirAnalysis
+import br.edu.iffar.biovision.data.local.air.AirCount
+import br.edu.iffar.biovision.data.local.security.EncryptedFileStore
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
+import br.edu.iffar.biovision.data.local.storage.StorageLayout
 import br.edu.iffar.biovision.ui.recognition.RecognizedSpeciesItem
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -10,8 +13,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
 import java.util.UUID
-import br.edu.iffar.biovision.data.local.air.AirCount
-import br.edu.iffar.biovision.data.local.air.AirAnalysis
 
 data class StoredAirResult(val summary: AirCount, val photoPath: String, val cropPath: String?, val videoPath: String?) {
     fun analysis(): AirAnalysis {
@@ -46,16 +47,37 @@ data class LocalNotification(
 
 class NotificationHistory(private val context: Context, private val storage: File? = null) {
     private val gson = Gson()
-    private fun directory() = storage ?: AccountStorage.filesDir(context)
-    private fun file() = AtomicFile(File(directory(), "notifications.json"))
+    private fun targetFile(): File =
+        if (storage != null) File(storage, StorageLayout.NOTIFICATIONS_FILE)
+        else BioVisionStorage.layout(context).notificationsFile
+
+    private fun jobsRoot(): File =
+        if (storage != null) File(storage, StorageLayout.NOTIFICATION_JOBS_DIR)
+        else BioVisionStorage.layout(context).notificationJobsDir
+
+    private fun encryptedStore() = EncryptedFileStore(BioVisionStorage.crypto(context))
+
     private val mutable = MutableStateFlow(load())
     val entries = mutable.asStateFlow()
 
     private fun load(): List<LocalNotification> = runCatching {
-        file().openRead().bufferedReader().use {
-            gson.fromJson<List<LocalNotification>>(it, object : TypeToken<List<LocalNotification>>() {}.type).orEmpty()
+        val primary = targetFile()
+        val source = when {
+            primary.isFile -> primary
+            storage != null && File(storage, "notifications.json").isFile -> File(storage, "notifications.json")
+            else -> return emptyList()
         }
+        val text = encryptedStore().readText(source, StorageLayout.AAD_NOTIFICATIONS, allowLegacyPlaintext = true)
+            ?: return emptyList()
+        gson.fromJson<List<LocalNotification>>(
+            text,
+            object : TypeToken<List<LocalNotification>>() {}.type
+        ).orEmpty()
     }.getOrDefault(emptyList())
+
+    @Synchronized fun reload() {
+        mutable.value = load()
+    }
 
     @Synchronized fun get(id: String) = mutable.value.find { it.id == id }
 
@@ -106,19 +128,11 @@ class NotificationHistory(private val context: Context, private val storage: Fil
 
     fun jobDirectory(id: String): File {
         require(runCatching { UUID.fromString(id).toString() == id }.getOrDefault(false))
-        return File(directory(), "notification_jobs/$id")
+        return File(jobsRoot(), id)
     }
 
     private fun write(entries: List<LocalNotification>) {
-        val atomic = file()
-        val output = atomic.startWrite()
-        try {
-            output.write(gson.toJson(entries).toByteArray(Charsets.UTF_8))
-            atomic.finishWrite(output)
-            mutable.value = entries
-        } catch (e: Exception) {
-            atomic.failWrite(output)
-            throw e
-        }
+        encryptedStore().writeText(targetFile(), gson.toJson(entries), StorageLayout.AAD_NOTIFICATIONS)
+        mutable.value = entries
     }
 }

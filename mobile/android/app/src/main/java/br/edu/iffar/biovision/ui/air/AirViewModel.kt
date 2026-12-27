@@ -4,9 +4,9 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import br.edu.iffar.biovision.data.local.AccountStorage
 import br.edu.iffar.biovision.data.local.air.*
 import br.edu.iffar.biovision.data.local.photo.SavedPhotoRepository
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import br.edu.iffar.biovision.data.local.video.SavedVideoRepository
 import br.edu.iffar.biovision.BioVisionApplication
 import br.edu.iffar.biovision.data.local.notifications.BackgroundTasks
@@ -77,11 +77,13 @@ class AirViewModel(application: Application) : AndroidViewModel(application) {
         task = viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    val directory = AccountStorage.filesDir(getApplication())
+                    val app = getApplication<Application>()
+                    val directory = BioVisionStorage.filesDir(app)
+                    val crypto = BioVisionStorage.crypto(app)
                     val result = current.analysis
-                    if (result.annotatedVideo != null) SavedVideoRepository(directory).save(
+                    if (result.annotatedVideo != null) SavedVideoRepository(directory, crypto).save(
                         result.annotatedVideo, emptyList(), history.get(id.orEmpty())?.locationName ?: locationName, result.summary)
-                    else SavedPhotoRepository(directory).save(result.annotatedPhoto, emptyList(),
+                    else SavedPhotoRepository(directory, crypto).save(result.annotatedPhoto, emptyList(),
                         history.get(id.orEmpty())?.locationName ?: locationName, result.summary)
                     id?.let { history.update(it) { item -> item.copy(saved = true) } }
                 }

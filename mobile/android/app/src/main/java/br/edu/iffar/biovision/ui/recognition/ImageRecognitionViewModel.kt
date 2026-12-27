@@ -4,11 +4,11 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import br.edu.iffar.biovision.BioVisionApplication
-import br.edu.iffar.biovision.data.local.AccountStorage
 import br.edu.iffar.biovision.data.local.audio.BirdNetRecognition
 import br.edu.iffar.biovision.data.local.image.ImageSpeciesRecognizer
 import br.edu.iffar.biovision.data.local.photo.PhotoRecognition
 import br.edu.iffar.biovision.data.local.photo.SavedPhotoRepository
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import br.edu.iffar.biovision.data.local.video.SavedVideoRepository
 import br.edu.iffar.biovision.data.local.video.VideoSpeciesRecognizer
 import br.edu.iffar.biovision.util.LocationHelper
@@ -239,18 +239,20 @@ class ImageRecognitionViewModel(application: Application) : AndroidViewModel(app
                     )
                 }
 
-                val targetDir = AccountStorage.filesDir(getApplication<Application>())
+                val app = getApplication<Application>()
+                val targetDir = BioVisionStorage.filesDir(app)
+                val crypto = BioVisionStorage.crypto(app)
 
                 val savedFile = withContext(Dispatchers.IO) {
                     if (current.isVideo) {
-                        val record = SavedVideoRepository(targetDir).save(
+                        val record = SavedVideoRepository(targetDir, crypto).save(
                             source = current.mediaFile,
                             recognitions = recognitions,
                             locationName = savedLocation
                         )
                         record.file
                     } else {
-                        val record = SavedPhotoRepository(targetDir).save(
+                        val record = SavedPhotoRepository(targetDir, crypto).save(
                             source = current.mediaFile,
                             recognitions = recognitions,
                             locationName = savedLocation

@@ -12,6 +12,7 @@ import br.edu.iffar.biovision.MainActivity
 import br.edu.iffar.biovision.BioVisionApplication
 import br.edu.iffar.biovision.data.local.LocalUserSettings
 import br.edu.iffar.biovision.data.local.notifications.BackgroundTasks
+import br.edu.iffar.biovision.data.local.storage.LocalSettingsData
 import kotlinx.coroutines.runBlocking
 import org.junit.*
 import java.io.File
@@ -23,15 +24,15 @@ class SharedMediaNavigationTest {
     private var launchIntent: Intent? = null
     private val uris = mutableListOf<Uri>()
     private val files = mutableListOf<File>()
-    private val prefs get() = context.getSharedPreferences("biovision_local_user", 0)
-    private var originalPrefs: Map<String, *> = emptyMap<String, Any>()
+    private lateinit var originalSettings: LocalSettingsData
     private var originalNotifications = emptySet<String>()
 
     @Before fun prepare() {
-        originalPrefs = prefs.all.toMap()
-        prefs.edit().putString("name", "Teste de compartilhamento").commit()
-        LocalUserSettings(context).saveTermsAccepted(true)
-        LocalUserSettings(context).markAirTutorialSeen()
+        val settings = LocalUserSettings(context)
+        originalSettings = settings.snapshot()
+        settings.saveName("Teste de compartilhamento")
+        settings.saveTermsAccepted(true)
+        settings.markAirTutorialSeen()
         originalNotifications = (context.applicationContext as BioVisionApplication).notificationHistory.entries.value.map { it.id }.toSet()
     }
 
@@ -42,17 +43,7 @@ class SharedMediaNavigationTest {
         runBlocking { history.entries.value.filterNot { it.id in originalNotifications }.forEach { BackgroundTasks.delete(context, it.id) } }
         uris.forEach { context.contentResolver.delete(it, null, null) }
         files.forEach { it.delete() }
-        val editor = prefs.edit().clear()
-        originalPrefs.forEach { (key, value) ->
-            when (value) {
-                is String -> editor.putString(key, value)
-                is Boolean -> editor.putBoolean(key, value)
-                is Long -> editor.putLong(key, value)
-                is Int -> editor.putInt(key, value)
-                is Float -> editor.putFloat(key, value)
-            }
-        }
-        editor.commit()
+        LocalUserSettings(context).restore(originalSettings)
     }
 
     @Test fun coldSharedPhotoOffersBothModelsAndCountsWithAir() {
@@ -120,7 +111,7 @@ class SharedMediaNavigationTest {
     }
 
     @Test fun firstSharedCountShowsTutorialBeforeSelectingItsCategory() {
-        context.getSharedPreferences("biovision_local_user", 0).edit().remove("air_tutorial_seen").commit()
+        LocalUserSettings(context).setAirTutorialSeen(false)
         val source = File(context.getExternalFilesDir(null), "air-tests/cow.jpg")
         open(source, "image/jpeg")
         waitFor("Escolha o modelo")

@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.content.Intent
 import br.edu.iffar.biovision.data.local.LocalUserSettings
 import br.edu.iffar.biovision.data.local.air.AirCount
+import br.edu.iffar.biovision.data.local.storage.LocalSettingsData
 import br.edu.iffar.biovision.MainActivity
 import br.edu.iffar.biovision.BioVisionApplication
 import kotlinx.coroutines.runBlocking
@@ -18,32 +19,22 @@ import org.junit.After
 
 class NotificationNavigationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
-    private var originalName: String? = null
-    private var originalTerms = false
-    private var originalRevision: String? = null
-    private var originalAcceptedAt: Long? = null
+    private lateinit var originalSettings: LocalSettingsData
     private lateinit var launchIntent: Intent
 
     @Before fun prepareOnboardingFixture() {
         launchIntent = Intent(compose.activity.intent)
-        val prefs = compose.activity.getSharedPreferences("biovision_local_user", 0)
-        originalName = prefs.getString("name", null)
-        originalTerms = prefs.getBoolean("terms_accepted", false)
-        originalRevision = prefs.getString("terms_revision", null)
-        originalAcceptedAt = if (prefs.contains("terms_accepted_at")) prefs.getLong("terms_accepted_at", 0) else null
-        prefs.edit().putString("name", originalName ?: "Teste").putBoolean("terms_accepted", true).commit()
-        LocalUserSettings(compose.activity).saveTermsAccepted(true)
+        val settings = LocalUserSettings(compose.activity)
+        originalSettings = settings.snapshot()
+        if (settings.name() == null) settings.saveName("Teste")
+        settings.saveTermsAccepted(true)
         compose.activityRule.scenario.recreate()
     }
 
     @After fun restoreOnboardingFixture() {
         // ActivityScenario matches lifecycle events against its original launch intent.
         compose.activityRule.scenario.onActivity { it.intent = launchIntent }
-        val editor = compose.activity.getSharedPreferences("biovision_local_user", 0).edit()
-            .putString("name", originalName).putBoolean("terms_accepted", originalTerms)
-            .putString("terms_revision", originalRevision)
-        originalAcceptedAt?.let { editor.putLong("terms_accepted_at", it) } ?: editor.remove("terms_accepted_at")
-        editor.commit()
+        LocalUserSettings(compose.activity).restore(originalSettings)
     }
 
     @Test fun notificationTapOpensPersistedVideoResult() {

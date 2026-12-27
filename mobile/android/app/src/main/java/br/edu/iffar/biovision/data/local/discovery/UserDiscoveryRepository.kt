@@ -1,7 +1,9 @@
 package br.edu.iffar.biovision.data.local.discovery
 
 import android.content.Context
-import br.edu.iffar.biovision.data.local.AccountStorage
+import br.edu.iffar.biovision.data.local.security.EncryptedFileStore
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
+import br.edu.iffar.biovision.data.local.storage.StorageLayout
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,12 +14,11 @@ import java.util.Locale
 
 class UserDiscoveryRepository(private val context: Context) {
     private val gson = Gson()
-    private var activeDirectory: File? = null
     private var activeFile: File? = null
     private val _discoveries = MutableStateFlow<List<UserSpeciesDiscovery>>(emptyList())
     val discoveries: StateFlow<List<UserSpeciesDiscovery>>
         get() {
-            ensureCurrentAccount()
+            ensureLoaded()
             return _discoveries.asStateFlow()
         }
 
@@ -31,7 +32,7 @@ class UserDiscoveryRepository(private val context: Context) {
         locationName: String?,
         parentNotificationId: String? = null
     ): Boolean {
-        ensureCurrentAccount()
+        ensureLoaded()
         val normalized = scientificName.normalized()
         val current = _discoveries.value.toMutableList()
         val index = current.indexOfFirst { it.scientificName.normalized() == normalized }
@@ -60,30 +61,40 @@ class UserDiscoveryRepository(private val context: Context) {
 
     private fun replace(value: List<UserSpeciesDiscovery>) {
         _discoveries.value = value
-        activeFile?.writeText(gson.toJson(value))
+        val target = activeFile ?: BioVisionStorage.layout(context).discoveriesFile.also { activeFile = it }
+        EncryptedFileStore(BioVisionStorage.crypto(context))
+            .writeText(target, gson.toJson(value), StorageLayout.AAD_DISCOVERIES)
     }
 
-    private fun ensureCurrentAccount() {
-        val directory = AccountStorage.filesDir(context)
-        if (directory == activeDirectory) return
-        activeDirectory = directory
-        activeFile = File(directory, "user_species_discoveries.json")
+    @Synchronized
+    fun reload() {
+        activeFile = BioVisionStorage.layout(context).discoveriesFile
+        _discoveries.value = load()
+    }
+
+    @Synchronized
+    private fun ensureLoaded() {
+        val target = BioVisionStorage.layout(context).discoveriesFile
+        if (target == activeFile) return
+        activeFile = target
         _discoveries.value = load()
     }
 
     private fun load(): List<UserSpeciesDiscovery> = runCatching {
         val file = activeFile ?: return emptyList()
-        if (!file.isFile) emptyList()
-        else gson.fromJson<List<UserSpeciesDiscovery>>(
-            file.readText(),
+        val text = EncryptedFileStore(BioVisionStorage.crypto(context))
+            .readText(file, StorageLayout.AAD_DISCOVERIES, allowLegacyPlaintext = true)
+            ?: return emptyList()
+        gson.fromJson<List<UserSpeciesDiscovery>>(
+            text,
             object : TypeToken<List<UserSpeciesDiscovery>>() {}.type
         ).orEmpty()
     }.getOrDefault(emptyList())
 
     private fun String.normalized(): String = trim().lowercase(Locale.ROOT).replace(Regex("\\s+"), " ")
 
+    @Synchronized
     fun clearLocalState() {
-        activeDirectory = null
         activeFile = null
         _discoveries.value = emptyList()
     }

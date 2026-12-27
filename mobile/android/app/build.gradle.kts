@@ -9,6 +9,8 @@ val ownLicense = rootProject.file("../../LICENSE")
 val ownLicenseNotice = rootProject.file("../../politicas/app/BioVision-AVISO.txt")
 val thirdPartyNotices = rootProject.file("../../politicas/app/Tecnologias Externas/licencas")
 val photoCredits = rootProject.file("../../politicas/app/Fotos/creditos-runtime.json")
+val cc0StagingDir = rootProject.file("../../scripts/cc0_pipeline/staging")
+val cc0StagingCredits = cc0StagingDir.resolve("credits_inventory.json")
 val generatedLegalAssets = layout.buildDirectory.dir("generated/legalAssets")
 val generateLegalDocuments = tasks.register("generateLegalDocuments") {
     group = "documentation"
@@ -17,6 +19,7 @@ val generateLegalDocuments = tasks.register("generateLegalDocuments") {
     inputs.file(ownLicense)
     inputs.file(ownLicenseNotice)
     inputs.file(photoCredits)
+    inputs.file(cc0StagingCredits).optional()
     inputs.files(fileTree(thirdPartyNotices) { include("*.txt", "fontes.json") })
     outputs.dir(generatedLegalAssets)
     doLast {
@@ -68,6 +71,27 @@ val generateLegalDocuments = tasks.register("generateLegalDocuments") {
             into(destination.resolve("legal"))
             rename { "photo_credits.json" }
         }
+        if (cc0StagingCredits.isFile) {
+            val baseCredits = groovy.json.JsonSlurper().parse(photoCredits) as Map<*, *>
+            val stagingCredits = groovy.json.JsonSlurper().parse(cc0StagingCredits) as Map<*, *>
+            val verifiedCc0Only = linkedMapOf<String, Any?>()
+            stagingCredits.forEach { (rawUrl, rawRow) ->
+                val url = rawUrl as? String ?: return@forEach
+                val row = rawRow as? Map<*, *> ?: return@forEach
+                if (url !in baseCredits &&
+                    url.startsWith("https://") &&
+                    url.contains("/cc0/") &&
+                    row["status"] == "direitos_verificados" &&
+                    row["identityConfirmed"] == true
+                ) {
+                    verifiedCc0Only[url] = row
+                }
+            }
+            destination.resolve("legal/photo_credits_cc0.json").apply {
+                parentFile.mkdirs()
+                writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(verifiedCc0Only)) + "\n", Charsets.UTF_8)
+            }
+        }
     }
 }
 
@@ -83,6 +107,15 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        val contributionsApiUrl = (
+            providers.gradleProperty("BIOVISION_CONTRIBUTIONS_API_URL").orNull
+                ?: providers.environmentVariable("BIOVISION_CONTRIBUTIONS_API_URL").orNull
+                ?: ""
+            ).trim()
+        val escapedContributionsApiUrl = contributionsApiUrl
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+        buildConfigField("String", "CONTRIBUTIONS_API_BASE_URL", "\"$escapedContributionsApiUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -119,6 +152,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     sourceSets.getByName("main").assets.srcDir(generatedLegalAssets)
     testOptions {
@@ -126,6 +160,7 @@ android {
             it.dependsOn(generateLegalDocuments)
             it.systemProperty("biovision.legalAssetsDir", generatedLegalAssets.get().asFile.absolutePath)
             it.systemProperty("biovision.policySource", policySource.asFile.absolutePath)
+            it.systemProperty("biovision.cc0StagingDir", cc0StagingDir.absolutePath)
         }
     }
     androidResources {

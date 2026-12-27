@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalContext
 import br.edu.iffar.biovision.BioVisionApplication
+import br.edu.iffar.biovision.data.local.contributions.CatalogImageSlot
+import br.edu.iffar.biovision.data.local.contributions.ContributionsStore
 import br.edu.iffar.biovision.data.local.species.SpeciesMedia
 import coil.compose.AsyncImage
 
@@ -46,6 +48,7 @@ fun SpeciesGalleryScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     val app = LocalContext.current.applicationContext as BioVisionApplication
     val discoveries by app.userDiscoveryRepository.discoveries.collectAsState()
+    val approvedContributions by app.contributionsStore.approvedItems.collectAsState()
     var location by rememberSaveable { mutableStateOf<String?>(null) }
     var order by rememberSaveable { mutableStateOf(DiscoveryOrder.NAME) }
     val places = remember(discoveries) { discoveryPlaces(discoveries) }
@@ -189,10 +192,15 @@ fun SpeciesGalleryScreen(
                 items = displayedSpecies,
                 key = { it.scientificName }
             ) { species ->
+                val effectiveMainImage = ContributionsStore.effectiveImagePath(
+                    species = species,
+                    slot = CatalogImageSlot.MAIN_PHOTO,
+                    approvedItems = approvedContributions
+                )
                 SpeciesCard(
                     scientificName = species.scientificName,
                     commonNames = species.nomes,
-                    imageUrl = SpeciesMedia.imageUrl(species.imagem),
+                    imageUrl = SpeciesMedia.imageUrl(effectiveMainImage),
                     onClick = { onNavigateToDetail(species.scientificName) }
                 )
             }

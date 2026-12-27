@@ -9,6 +9,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import java.io.File
@@ -35,7 +36,7 @@ class ImageSpeciesRecognizer(private val context: Context) {
     private var session: OrtSession? = null
 
     fun isModelInstalled(): Boolean {
-        val folder = File(context.filesDir, "models")
+        val folder = BioVisionStorage.modelsDir(context)
         val mainFile = File(folder, MODEL_FILE_NAME)
         if (mainFile.isFile && mainFile.length() > MINIMUM_MODEL_BYTES) return true
         val legacy = File(folder, LEGACY_MODEL_FILE_NAME)
@@ -130,7 +131,7 @@ class ImageSpeciesRecognizer(private val context: Context) {
     }
 
     private fun getInstalledModelFile(): File {
-        val folder = File(context.filesDir, "models")
+        val folder = BioVisionStorage.modelsDir(context)
         val mainFile = File(folder, MODEL_FILE_NAME)
         if (mainFile.isFile && mainFile.length() > MINIMUM_MODEL_BYTES) {
             return mainFile

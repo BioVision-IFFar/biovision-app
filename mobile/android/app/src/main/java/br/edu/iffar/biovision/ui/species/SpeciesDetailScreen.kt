@@ -32,6 +32,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.edu.iffar.biovision.BioVisionApplication
+import br.edu.iffar.biovision.data.local.contributions.ApprovedContributionEntry
+import br.edu.iffar.biovision.data.local.contributions.CatalogImageSlot
+import br.edu.iffar.biovision.data.local.contributions.ContributionsStore
 import br.edu.iffar.biovision.data.local.species.SpeciesEntity
 import br.edu.iffar.biovision.data.local.species.SpeciesMedia
 import coil.compose.SubcomposeAsyncImage
@@ -53,8 +56,10 @@ fun SpeciesDetailScreen(
         )
     )
 ) {
+    val app = LocalContext.current.applicationContext as BioVisionApplication
     val species by viewModel.speciesDetail.collectAsState()
     val discovery by viewModel.discovery.collectAsState()
+    val approvedContributions by app.contributionsStore.approvedItems.collectAsState()
     var showDiscoverySources by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(scientificName) {
@@ -72,6 +77,30 @@ fun SpeciesDetailScreen(
     }
 
     val data = species!!
+    val mainImagePath = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImagePath(data, CatalogImageSlot.MAIN_PHOTO, approvedContributions)
+    }
+    val mainImageTitle = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImageTitle(data, CatalogImageSlot.MAIN_PHOTO, approvedContributions)
+    }
+    val habitatImagePath = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImagePath(data, CatalogImageSlot.HABITAT, approvedContributions)
+    }
+    val habitatImageTitle = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImageTitle(data, CatalogImageSlot.HABITAT, approvedContributions)
+    }
+    val morphologyImagePath = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImagePath(data, CatalogImageSlot.MORPHOLOGY, approvedContributions)
+    }
+    val morphologyImageTitle = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImageTitle(data, CatalogImageSlot.MORPHOLOGY, approvedContributions)
+    }
+    val conservationImagePath = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImagePath(data, CatalogImageSlot.CONSERVATION, approvedContributions)
+    }
+    val conservationImageTitle = remember(data, approvedContributions) {
+        ContributionsStore.effectiveImageTitle(data, CatalogImageSlot.CONSERVATION, approvedContributions)
+    }
     val taxonomy = listOf(
         TaxonomyEntry("REINO", data.reino),
         TaxonomyEntry("FILO", data.filo),
@@ -137,12 +166,25 @@ fun SpeciesDetailScreen(
                     .aspectRatio(4f / 3f)
                     .background(DetailSurface)
             ) {
-                SpeciesRemoteImage(
-                    path = data.imagem,
-                    contentDescription = data.scientificName,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
+                if (SpeciesMedia.imageUrl(mainImagePath) != null) {
+                    SpeciesRemoteImage(
+                        path = mainImagePath,
+                        contentDescription = data.scientificName,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "Sem foto cadastrada para esta espécie",
+                            color = DetailMuted,
+                            fontSize = 13.sp
+                        )
+                    }
+                }
 
                 IconButton(
                     onClick = onNavigateBack,
@@ -160,17 +202,17 @@ fun SpeciesDetailScreen(
                 }
 
                 PhotoCreditButton(
-                    path = data.imagem,
+                    path = mainImagePath,
                     modifier = Modifier
                         .padding(16.dp)
                         .size(40.dp)
                         .background(Color(0x80000000), CircleShape)
                         .align(Alignment.TopEnd),
-                    caption = data.imageTitle
+                    caption = mainImageTitle
                 )
 
                 Text(
-                    text = "1 de 1",
+                    text = if (SpeciesMedia.imageUrl(mainImagePath) != null) "1 de 1" else "0 de 0",
                     color = Color.White,
                     fontSize = 10.sp,
                     modifier = Modifier
@@ -232,21 +274,21 @@ fun SpeciesDetailScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // As descrições longas do site ficam fora da tabela e podem ser abertas sob demanda.
-                TaxonomyReferences(data)
+                TaxonomyReferences(data, approvedContributions)
 
                 InfoBlock(
                     title = "Habitat",
                     subtitle = "(ambiente)",
                     content = data.habitat,
-                    imagePath = data.habitatImage,
-                    imageTitle = data.habitatImageTitle
+                    imagePath = habitatImagePath,
+                    imageTitle = habitatImageTitle
                 )
                 InfoBlock(
                     title = "Morfologia",
                     subtitle = "aparência física",
                     content = data.morfologia,
-                    imagePath = data.morphologyImage,
-                    imageTitle = data.morphologyImageTitle
+                    imagePath = morphologyImagePath,
+                    imageTitle = morphologyImageTitle
                 )
                 InfoBlock(
                     title = "Reprodução",
@@ -257,7 +299,8 @@ fun SpeciesDetailScreen(
                     title = "Conservação",
                     subtitle = "status",
                     content = data.conservacao,
-                    imagePath = data.conservationImage
+                    imagePath = conservationImagePath,
+                    imageTitle = conservationImageTitle
                 )
 
                 Spacer(modifier = Modifier.height(32.dp))
@@ -347,12 +390,35 @@ fun TaxonomyRow(
 }
 
 @Composable
-private fun TaxonomyReferences(data: SpeciesEntity) {
+private fun TaxonomyReferences(
+    data: SpeciesEntity,
+    approvedContributions: List<ApprovedContributionEntry> = emptyList()
+) {
     val references = listOf(
-        TaxonomyReference("Reino", data.reino, data.kingdomDescription, data.kingdomImage),
-        TaxonomyReference("Filo", data.filo, data.phylumDescription, data.phylumImage),
-        TaxonomyReference("Classe", data.classe, data.classDescription, data.classImage),
-        TaxonomyReference("Ordem", data.ordem, data.orderDescription, data.orderImage)
+        TaxonomyReference(
+            "Reino",
+            data.reino,
+            data.kingdomDescription,
+            ContributionsStore.effectiveImagePath(data, CatalogImageSlot.KINGDOM, approvedContributions)
+        ),
+        TaxonomyReference(
+            "Filo",
+            data.filo,
+            data.phylumDescription,
+            ContributionsStore.effectiveImagePath(data, CatalogImageSlot.PHYLUM, approvedContributions)
+        ),
+        TaxonomyReference(
+            "Classe",
+            data.classe,
+            data.classDescription,
+            ContributionsStore.effectiveImagePath(data, CatalogImageSlot.CLASS, approvedContributions)
+        ),
+        TaxonomyReference(
+            "Ordem",
+            data.ordem,
+            data.orderDescription,
+            ContributionsStore.effectiveImagePath(data, CatalogImageSlot.ORDER, approvedContributions)
+        )
     ).filter { !it.description.isNullOrBlank() || !SpeciesMedia.imageUrl(it.imagePath).isNullOrBlank() }
 
     if (references.isEmpty()) return

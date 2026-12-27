@@ -1,8 +1,10 @@
 package br.edu.iffar.biovision.data.local.recognition
 
 import android.content.Context
-import br.edu.iffar.biovision.data.local.AccountStorage
 import br.edu.iffar.biovision.data.local.audio.BirdNetRecognition
+import br.edu.iffar.biovision.data.local.security.EncryptedFileStore
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
+import br.edu.iffar.biovision.data.local.storage.StorageLayout
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CoroutineScope
@@ -16,7 +18,6 @@ import java.io.File
 
 class RecognitionHistoryRepository(private val context: Context) {
     private val gson = Gson()
-    private var activeDirectory: File? = null
     private var historyFile: File? = null
     private val scope = CoroutineScope(Dispatchers.IO)
 
@@ -41,13 +42,11 @@ class RecognitionHistoryRepository(private val context: Context) {
     private fun loadHistory(): List<BirdNetRecognition> {
         return try {
             val file = historyFile ?: return emptyList()
-            if (file.exists()) {
-                val json = file.readText()
-                val type = object : TypeToken<List<BirdNetRecognition>>() {}.type
-                gson.fromJson(json, type) ?: emptyList()
-            } else {
-                emptyList()
-            }
+            val json = EncryptedFileStore(BioVisionStorage.crypto(context))
+                .readText(file, StorageLayout.AAD_RECOGNITION_HISTORY, allowLegacyPlaintext = true)
+                ?: return emptyList()
+            val type = object : TypeToken<List<BirdNetRecognition>>() {}.type
+            gson.fromJson(json, type) ?: emptyList()
         } catch (e: Exception) {
             e.printStackTrace()
             emptyList()
@@ -59,23 +58,30 @@ class RecognitionHistoryRepository(private val context: Context) {
         scope.launch {
             try {
                 val json = gson.toJson(list)
-                targetFile.writeText(json)
+                EncryptedFileStore(BioVisionStorage.crypto(context))
+                    .writeText(targetFile, json, StorageLayout.AAD_RECOGNITION_HISTORY)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
         }
     }
 
-    fun refreshForCurrentAccount() {
-        val directory = AccountStorage.filesDir(context)
-        if (directory == activeDirectory) return
-        activeDirectory = directory
-        historyFile = File(directory, "recognition_history.json")
+    @Synchronized
+    fun reload() {
+        historyFile = BioVisionStorage.layout(context).recognitionHistoryFile
         _history.value = loadHistory()
     }
 
+    @Synchronized
+    fun refreshForCurrentAccount() {
+        val target = BioVisionStorage.layout(context).recognitionHistoryFile
+        if (target == historyFile) return
+        historyFile = target
+        _history.value = loadHistory()
+    }
+
+    @Synchronized
     fun clearLocalState() {
-        activeDirectory = null
         historyFile = null
         _history.value = emptyList()
     }

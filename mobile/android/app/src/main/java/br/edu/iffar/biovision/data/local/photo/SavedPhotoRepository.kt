@@ -1,7 +1,11 @@
 package br.edu.iffar.biovision.data.local.photo
 
-import com.google.gson.Gson
 import br.edu.iffar.biovision.data.local.air.AirCount
+import br.edu.iffar.biovision.data.local.security.EncryptedFileStore
+import br.edu.iffar.biovision.data.local.security.LocalCrypto
+import br.edu.iffar.biovision.data.local.security.PassthroughLocalCrypto
+import br.edu.iffar.biovision.data.local.storage.StorageLayout
+import com.google.gson.Gson
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -26,11 +30,15 @@ data class SavedPhotoRecord(
 }
 
 /**
- * Gerencia os registros de fotos salvos em disco (WAV/JPG + JSON de metadados).
+ * Gerencia os registros de fotos salvos em disco (JPG/PNG + metadados protegidos .meta.enc).
  */
-class SavedPhotoRepository(private val filesDir: File) {
-    private val root = File(filesDir, "photo_records")
+class SavedPhotoRepository(
+    private val filesDir: File,
+    private val crypto: LocalCrypto = PassthroughLocalCrypto
+) {
+    private val root = File(filesDir, StorageLayout.PHOTO_RECORDS_DIR)
     private val gson = Gson()
+    private val encryptedStore = EncryptedFileStore(crypto)
 
     private data class Metadata(
         val createdAt: Long,
@@ -45,10 +53,11 @@ class SavedPhotoRepository(private val filesDir: File) {
         val folder = File(root, SimpleDateFormat("yyyy/MM", Locale.US).format(Date(now)))
         check(folder.isDirectory || folder.mkdirs()) { "Não foi possível criar a pasta de fotos." }
         val destination = File(folder, "biovision_photo_${now}_${UUID.randomUUID()}.jpg")
-        val metadataFile = File(folder, "${destination.nameWithoutExtension}.json")
+        val recordId = destination.nameWithoutExtension
+        val metadataFile = metadataTargetFile(folder, recordId)
         try {
             source.copyTo(destination, overwrite = true)
-            metadataFile.writeText(gson.toJson(Metadata(now, recognitions, locationName, airCount)))
+            writeMetadata(metadataFile, recordId, Metadata(now, recognitions, locationName, airCount))
         } catch (exception: Exception) {
             destination.delete()
             metadataFile.delete()
@@ -62,9 +71,7 @@ class SavedPhotoRepository(private val filesDir: File) {
         return root.walkTopDown()
             .filter { it.isFile && (it.extension.equals("jpg", ignoreCase = true) || it.extension.equals("png", ignoreCase = true)) && it.length() > 0 }
             .map { file ->
-                val metadata = runCatching {
-                    gson.fromJson(File(file.parentFile, "${file.nameWithoutExtension}.json").readText(), Metadata::class.java)
-                }.getOrNull()
+                val metadata = readMetadata(file.parentFile, file.nameWithoutExtension)
                 SavedPhotoRecord(file, metadata?.createdAt ?: file.lastModified(), metadata?.recognitions.orEmpty(), metadata?.locationName, metadata?.airCount)
             }
             .sortedByDescending { it.createdAt }
@@ -76,8 +83,44 @@ class SavedPhotoRepository(private val filesDir: File) {
     fun delete(id: String): Boolean {
         val record = find(id) ?: return false
         val photoDeleted = record.file.delete()
+        val encFile = File(record.file.parentFile, "${record.file.nameWithoutExtension}.${StorageLayout.ENCRYPTED_METADATA_EXTENSION}")
         val jsonFile = File(record.file.parentFile, "${record.file.nameWithoutExtension}.json")
+        val encDeleted = if (encFile.exists()) encFile.delete() else true
         val jsonDeleted = if (jsonFile.exists()) jsonFile.delete() else true
-        return photoDeleted || jsonDeleted
+        return photoDeleted || encDeleted || jsonDeleted
+    }
+
+    private fun metadataTargetFile(folder: File, recordId: String): File =
+        if (crypto === PassthroughLocalCrypto) {
+            File(folder, "$recordId.json")
+        } else {
+            File(folder, "$recordId.${StorageLayout.ENCRYPTED_METADATA_EXTENSION}")
+        }
+
+    private fun writeMetadata(file: File, recordId: String, metadata: Metadata) {
+        val json = gson.toJson(metadata)
+        if (crypto === PassthroughLocalCrypto) {
+            file.writeText(json)
+        } else {
+            encryptedStore.writeText(file, json, StorageLayout.photoMetadataAad(recordId))
+        }
+    }
+
+    private fun readMetadata(folder: File?, recordId: String): Metadata? {
+        if (folder == null) return null
+        val encFile = File(folder, "$recordId.${StorageLayout.ENCRYPTED_METADATA_EXTENSION}")
+        if (encFile.isFile) {
+            return runCatching {
+                val json = encryptedStore.readText(encFile, StorageLayout.photoMetadataAad(recordId), allowLegacyPlaintext = false)
+                json?.let { gson.fromJson(it, Metadata::class.java) }
+            }.getOrNull()
+        }
+        val legacyJson = File(folder, "$recordId.json")
+        if (legacyJson.isFile) {
+            return runCatching {
+                gson.fromJson(legacyJson.readText(), Metadata::class.java)
+            }.getOrNull()
+        }
+        return null
     }
 }

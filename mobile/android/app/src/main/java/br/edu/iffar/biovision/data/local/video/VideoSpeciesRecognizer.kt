@@ -8,6 +8,7 @@ import android.util.Log
 import br.edu.iffar.biovision.BioVisionApplication
 import br.edu.iffar.biovision.data.local.image.ImageSpeciesRecognizer
 import br.edu.iffar.biovision.data.local.species.SpeciesMedia
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import br.edu.iffar.biovision.ui.recognition.RecognizedSpeciesItem
 import java.io.File
 import java.io.IOException
@@ -25,13 +26,13 @@ class VideoSpeciesRecognizer(private val context: Context) {
     private val imageRecognizer by lazy { ImageSpeciesRecognizer(context) }
     @Volatile private var session: OrtSession? = null
 
-    fun isModelInstalled(): Boolean = File(context.filesDir, "models/$MODEL_FILE_NAME")
+    fun isModelInstalled(): Boolean = File(BioVisionStorage.modelsDir(context), MODEL_FILE_NAME)
         .let { it.isFile && it.length() > 50_000_000L }
 
     private fun getSession(): OrtSession = session ?: synchronized(this) {
         session ?: OrtSession.SessionOptions().use { options ->
             options.setIntraOpNumThreads(2)
-            environment.createSession(File(context.filesDir, "models/$MODEL_FILE_NAME").absolutePath, options)
+            environment.createSession(File(BioVisionStorage.modelsDir(context), MODEL_FILE_NAME).absolutePath, options)
         }.also { session = it }
     }
 

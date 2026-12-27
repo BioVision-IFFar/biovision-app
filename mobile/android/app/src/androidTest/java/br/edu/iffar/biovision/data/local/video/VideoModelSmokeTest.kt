@@ -6,6 +6,7 @@ import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.TensorInfo
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
+import br.edu.iffar.biovision.data.local.storage.BioVisionStorage
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -18,7 +19,7 @@ class VideoModelSmokeTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val modelName = InstrumentationRegistry.getArguments().getString("modelName")
             ?: VideoSpeciesRecognizer.MODEL_FILE_NAME
-        val model = File(context.filesDir, "models/$modelName")
+        val model = File(BioVisionStorage.modelsDir(context), modelName)
         assumeTrue("Requires downloaded YOLO model", model.isFile)
         OrtSession.SessionOptions().use { options ->
             options.setIntraOpNumThreads(2)

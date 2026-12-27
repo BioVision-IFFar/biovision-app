@@ -22,21 +22,16 @@ import java.io.File
 class AirTutorialTest {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
-    private val prefs get() = context.getSharedPreferences("biovision_local_user", 0)
     private var originalSeen = false
-    private var originallyPresent = false
     private val generation = mutableIntStateOf(0)
 
     @Before fun resetTutorial() {
-        originallyPresent = prefs.contains("air_tutorial_seen")
         originalSeen = LocalUserSettings(context).hasSeenAirTutorial()
-        prefs.edit().remove("air_tutorial_seen").commit()
+        LocalUserSettings(context).setAirTutorialSeen(false)
     }
 
     @After fun restoreTutorial() {
-        val editor = prefs.edit()
-        if (originallyPresent) editor.putBoolean("air_tutorial_seen", originalSeen) else editor.remove("air_tutorial_seen")
-        editor.commit()
+        LocalUserSettings(context).setAirTutorialSeen(originalSeen)
     }
 
     @Test fun firstEntryExplainsTheModelAndCompletingPersistsAcrossFreshScreens() {
