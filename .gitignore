@@ -52,3 +52,9 @@ ml/image-classifier/artifacts/
 
 # Previous policy drafts are retained locally, not published as current policy.
 politicas/historico-local.zip
+
+# Local AI editor artifacts and Cloudflare Worker local config/secrets.
+**/.artifacts/
+cloudflare/contributions-worker/wrangler.toml
+cloudflare/contributions-worker/.dev.vars
+cloudflare/contributions-worker/.wrangler/

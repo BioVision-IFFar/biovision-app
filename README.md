@@ -6,7 +6,9 @@ Aplicativo Android nativo para reconhecer especies por foto, video e audio no pr
 
 Ao abrir, a tela inicial permanece visivel por dois segundos. Na primeira abertura, o usuario informa um nome local. Depois, o app abre diretamente na tela inicial; a engrenagem em Modelos permite alterar esse nome.
 
-As fotos e gravacoes salvas ficam no armazenamento privado do aparelho, acompanhadas por arquivos JSON com data, identificacao e localizacao quando disponivel. As descobertas, o historico e o grafico de 24 horas tambem sao locais. O app nao exige conta nem acessa o banco MySQL.
+As fotos e gravacoes salvas ficam no armazenamento privado do aparelho sob a arvore centralizada `biovision/` (`files/`, `models/` e `catalogo/`), com configuracoes, descobertas, historico, notificacoes e metadados de midias protegidos em repouso por criptografia autenticada AES-256-GCM (Android Keystore) e backup/restauracao offline `.bvbackup` em Configuracoes ([mobile/android/README-armazenamento-e-backup.md](mobile/android/README-armazenamento-e-backup.md)). O app nao exige conta nem acessa o banco MySQL.
+
+Em **Configuracoes > Catalogo e contribuicoes**, o app tambem oferece os fluxos **Adicionar imagem** e **Reportar imagem** sobre todo o catalogo (inclusive especies sem foto), com remocao de EXIF/GPS, selecao explicita de licenca (sem presumir CC0), revisao manual obrigatoria e backend configuravel via Cloudflare Workers + R2 ([docs/contribuicoes-e-revisao-imagens.md](docs/contribuicoes-e-revisao-imagens.md)). Enquanto `BIOVISION_CONTRIBUTIONS_API_URL` nao estiver configurado na compilacao, o app informa explicitamente que o servidor de recebimento ainda nao esta ativo e nao simula envios.
 
 O catalogo Room/SQLite de 876 especies e o BirdNET estao incluidos no APK. Os modelos de imagens e videos para reconhecer especies sao baixados por Cloudflare. As imagens de referencia das especies tambem usam Cloudflare e podem exigir internet quando ainda nao estiverem no cache. As fotos capturadas pelo usuario sao salvas localmente ao tocar em Salvar.
 
@@ -36,13 +38,13 @@ Audio compartilhado vai diretamente para o BirdNET, sem usar o microfone. O deco
 
 ## Politicas e publicacao
 
-A documentacao de privacidade, autoria, fotos e tecnologias externas esta unificada em [politicas/README.md](politicas/README.md), separando app e Site. A fonte dos termos exibidos no Android e [politicas/app/POLITICA.md](politicas/app/POLITICA.md); os assets dos tres idiomas sao gerados na compilacao.
+A documentacao de privacidade, autoria, fotos e tecnologias externas esta unificada em [politicas/README.md](politicas/README.md), separando app e Site. A fonte unica dos termos exibidos no Android e [politicas/app/POLITICA.md](politicas/app/POLITICA.md); os assets `legal/terms_{pt,en,es}.md` sao gerados na compilacao e as versoes HTML publicas ficam em [politicas/app/Publicacao/politica-publica/](politicas/app/Publicacao/politica-publica/) ([pt.html](politicas/app/Publicacao/politica-publica/pt.html), [en.html](politicas/app/Publicacao/politica-publica/en.html), [es.html](politicas/app/Publicacao/politica-publica/es.html)). O texto publico cobre Politica de Privacidade, Termos de Uso, Politica de Imagens/Licencas/Creditos (diferenciando fotos proprias, CC0, Dominio Publico e CC BY), Politica de Remocao de Conteudo (Notice & Takedown via `biovision.iffar@gmail.com`), Limitacoes da Identificacao por IA (imagem, video, audio e BioVision AIR) e Servicos Externos/Infraestrutura (Cloudflare Workers/R2, localizacao/Geocoder e fontes referenciais).
 
-A equipe escolheu **GNU GPL versao 3, somente essa versao (`GPL-3.0-only`)**, em 3 de outubro de 2026, para seu codigo e suas contribuicoes originais sobre as quais detem direitos. Consulte [LICENSE](LICENSE) e o escopo em [politicas/app/POLITICA.md](politicas/app/POLITICA.md). Copyright (C) 2026 Equipe BioVision; preserve tambem os avisos e creditos individuais existentes. O software e fornecido sem garantia, nos termos da GPL.
+A equipe escolheu **GNU GPL versao 3, somente essa versao (`GPL-3.0-only`)**, em 3 de outubro de 2026, exclusivamente para seu codigo-fonte e suas contribuicoes originais sobre as quais detem direitos. Consulte [LICENSE](LICENSE) e o escopo em [politicas/app/POLITICA.md](politicas/app/POLITICA.md). Copyright (C) 2026 Equipe BioVision; preserve tambem os avisos e creditos individuais existentes. O software e fornecido sem garantia, nos termos da GPL.
 
-Essa escolha nao relicencia materiais de terceiros: YOLO conserva AGPL/alternativa do fornecedor; pesos BirdNET conservam CC BY-NC-SA 4.0; bibliotecas, fotografias, diagramas, textos e pesos pre-treinados mantem suas proprias condicoes. A equipe declara GPL-3.0-only para suas contribuicoes originais nos modelos BioVision, sem conceder direitos sobre materiais de terceiros. A proveniencia do treinamento e dos pesos exatos ainda precisa de verificacao.
+Essa escolha **nao relicencia** materiais de terceiros: YOLO conserva `AGPL-3.0`/alternativa do fornecedor; pesos BirdNET conservam `CC BY-NC-SA 4.0`; bibliotecas, fotografias, diagramas, textos e pesos pre-treinados mantem suas proprias condicoes. A equipe declara `GPL-3.0-only` para suas contribuicoes originais nos modelos BioVision, sem conceder direitos sobre materiais de terceiros. A proveniencia do treinamento e dos pesos exatos ainda precisa de verificacao.
 
-**Nao declarar o APK inteiro como exclusivamente GPL.** A secao 13 da GPLv3 permite combinar codigo GPLv3 e AGPLv3 sob as condicoes ali previstas, mas preserva as exigencias AGPL aplicaveis a combinacao. A integracao concreta do YOLO e a distribuicao do BirdNET precisam de revisao antes de publicar. O inventario e as pendencias de GitHub/Play Store estao em `politicas/`; credito ao autor nao substitui autorizacao das fotos.
+**Nao declarar o APK inteiro como exclusivamente GPL.** A secao 13 da GPLv3 permite combinar codigo GPLv3 e AGPLv3 sob as condicoes ali previstas, mas preserva as exigencias AGPL aplicaveis a combinacao. A integracao concreta do YOLO e a distribuicao do BirdNET precisam de revisao antes de publicar. O inventario e as pendencias de GitHub/Play Store estao em [politicas/app/Publicacao/prontidao.json](politicas/app/Publicacao/prontidao.json); credito ao autor nao substitui autorizacao das fotos.
 
 ## Como contribuir
 
@@ -59,15 +61,19 @@ Uma versao modificada nao deve ser apresentada como publicacao oficial ou apoio 
 ## Estrutura
 
 ```text
-mobile/android/       App Kotlin e Jetpack Compose, assets e testes
-ml/image-classifier/  Scripts de exportacao/conversao do classificador
-scripts/              Ferramentas de catalogo e espectrograma no computador
-politicas/            Politicas, inventarios, licencas e pendencias de publicacao
-design/               Referencias visuais locais
-docs/                 Mapa das telas atuais
+mobile/android/                  App Kotlin e Jetpack Compose, assets e testes
+cloudflare/contributions-worker/ Backend Cloudflare Worker + R2 para receber e revisar contribuicoes/relatos de imagens
+ml/image-classifier/             Scripts de exportacao/conversao do classificador
+scripts/                         Ferramentas de catalogo, pipeline CC0 (`cc0_pipeline/`), revisao de contribuicoes (`contributions_admin/`) e espectrograma
+politicas/                       Politicas, inventarios, licencas e pendencias de publicacao
+docs/                            Documentacao tecnica, telas, diretrizes Play Store e fluxo de contribuicoes/revisao
 ```
 
-Abra `mobile/android` no Android Studio. Detalhes sobre o banco e os modelos estao em [mobile/android/README.md](mobile/android/README.md).
+Abra `mobile/android` no Android Studio. Consulte tambem:
+- [mobile/android/README.md](mobile/android/README.md) — banco, modelos e compilacao Android
+- [mobile/android/README-armazenamento-e-backup.md](mobile/android/README-armazenamento-e-backup.md) — hierarquia `biovision/`, criptografia AES-256-GCM e `.bvbackup`
+- [docs/contribuicoes-e-revisao-imagens.md](docs/contribuicoes-e-revisao-imagens.md) — configuracao do Worker, revisao de contribuicoes/relatos e sincronizacao de creditos
+- [scripts/cc0_pipeline/README.md](scripts/cc0_pipeline/README.md) — pipeline automatizado de substituicao CC0 em staging
 
 ## Preparacao local, sem publicacao
 

@@ -2,7 +2,7 @@
 
 Fonte atual da documentacao de uso, privacidade, autoria e publicacao. Revisao: 3 de outubro de 2026.
 
-A **Equipe BioVision** tem como objetivo contribuir para a ciencia e a educacao. A finalidade nao comercial nao substitui licencas, autorizacoes ou regras de privacidade. A equipe escolheu **GPL-3.0-only para seu codigo e contribuicoes originais**, sem relicenciar terceiros. O texto integral esta em `../LICENSE` e as orientacoes de contribuicao estao no README da raiz.
+A **Equipe BioVision** tem como objetivo contribuir para a ciencia e a educacao. A finalidade nao comercial nao substitui licencas, autorizacoes ou regras de privacidade. A equipe escolheu **GPL-3.0-only para seu codigo-fonte e contribuicoes originais**, sem relicenciar imagens, modelos de IA ou bibliotecas de terceiros. O texto integral esta em [LICENSE](../LICENSE) e as orientacoes de contribuicao estao no [README da raiz](../README.md).
 
 ## Organizacao
 
@@ -31,13 +31,13 @@ Nao existe mais uma colecao de pareceres antigos ativos. As versoes antigas, seu
 
 ## Fonte unica do aplicativo
 
-Edite `app/POLITICA.md`. Os blocos marcados `public:pt`, `public:en` e `public:es` sao os textos que entram no APK; os anexos sao documentacao da equipe, nao aparecem ao usuario. Mantenha os tres idiomas equivalentes.
+Edite [app/POLITICA.md](app/POLITICA.md). Os blocos marcados `public:pt`, `public:en` e `public:es` sao os textos que entram no APK e cobrem seis eixos publicos: Politica de Privacidade, Termos de Uso, Politica de Imagens/Licencas/Creditos (diferenciando fotos proprias, CC0, Dominio Publico e CC BY), Politica de Remocao de Conteudo (Notice & Takedown via `biovision.iffar@gmail.com`), Limitacoes da Identificacao por IA (imagem, video, audio e BioVision AIR) e Lista de Servicos Externos/Infraestrutura (Cloudflare R2/Workers, localizacao/Geocoder e fontes referenciais). Os anexos internos sao documentacao da equipe e nao aparecem ao usuario. Mantenha os tres idiomas equivalentes.
 
 O Gradle gera os arquivos `legal/terms_*.md` durante a compilacao. Nao edite arquivos gerados. O app preserva o leitor Material Design 3 e solicita novo aceite quando o documento muda. Sem backend ou atualizacao remota dos termos, a mudanca chega ao usuario com uma atualizacao do app.
 
-Para atualizar o inventario de tecnologias, execute a tarefa Gradle `:app:exportPolicyRuntimeDependencies` e depois `app/Tecnologias Externas/Ferramentas/auditar_publicacao.py --fetch-licenses`, informando `--build-dir` se usar outro diretorio de build. Compile novamente para incluir os avisos coletados no APK. A ferramenta resolve `releaseRuntimeClasspath`, evita confundir fontes/javadoc com avisos do binario, e registra verificacoes limitadas do APK debug; nao substitui revisao juridica nem testes do AAB release.
+Para atualizar o inventario de tecnologias, execute a tarefa Gradle `:app:exportPolicyRuntimeDependencies` e depois [auditar_publicacao.py](app/Tecnologias%20Externas/Ferramentas/auditar_publicacao.py) (`--fetch-licenses`), informando `--build-dir` se usar outro diretorio de build. Compile novamente para incluir os avisos coletados no APK. A ferramenta resolve `releaseRuntimeClasspath`, evita confundir fontes/javadoc com avisos do binario, e registra verificacoes limitadas do APK debug; nao substitui revisao juridica nem testes do AAB release.
 
-Depois de editar o inventario de fotos ou o texto publico, rode `app/Tecnologias Externas/Ferramentas/exportar_documentos.py`. Ele usa markdown-it-py somente como ferramenta de documentacao no computador, nao dentro do APK, para gerar paginas HTML publicas e `Fotos/creditos-runtime.json`. O app consulta esse inventario nas imagens; referencias candidatas continuam marcadas como nao verificadas. As paginas estao em `app/Publicacao/politica-publica/`, sem anexos internos, e ainda precisam de hospedagem e contato confirmado.
+Depois de editar o inventario de fotos ou o texto publico, rode [exportar_documentos.py](app/Tecnologias%20Externas/Ferramentas/exportar_documentos.py). Ele usa `markdown-it-py` somente como ferramenta de documentacao no computador, nao dentro do APK, para gerar as paginas HTML publicas ([pt.html](app/Publicacao/politica-publica/pt.html), [en.html](app/Publicacao/politica-publica/en.html), [es.html](app/Publicacao/politica-publica/es.html)) e [Fotos/creditos-runtime.json](app/Fotos/creditos-runtime.json). Caso esteja atualizando apenas o texto da politica publica, preserve `Fotos/creditos-runtime.json` sem alteracoes indevidas se o inventario nao mudou. O app consulta esse inventario nas imagens; referencias candidatas continuam marcadas como nao verificadas. As paginas ainda precisam de hospedagem e contato confirmado; consulte tambem [Site/POLITICA.md](Site/POLITICA.md) e [app/Publicacao/prontidao.json](app/Publicacao/prontidao.json).
 
 ## Decisoes comuns
 

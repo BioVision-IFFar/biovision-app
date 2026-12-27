@@ -96,21 +96,13 @@ app/src/main
 
 O banco possui 876 especies, descricoes de habitat, morfologia, reproducao, conservacao e classificacao taxonomica. Ele tambem possui os caminhos das imagens de especie, habitat, morfologia, reino, filo, classe e ordem. As imagens continuam no Cloudflare e nao ficam embutidas no APK.
 
-## Registros locais
+## Registros locais, criptografia e contribuicoes
 
-O primeiro uso pede um nome, guardado em `SharedPreferences`. A engrenagem em
-Modelos permite altera-lo. O armazenamento de registros usa uma pasta privada
-fixa no aparelho. Na atualizacao de uma versao com login, a pasta da conta
-ativa e reaproveitada antes de remover a sessao antiga.
+Os dados locais sao organizados sob `filesDir/biovision/` (`files/`, `models/` e `catalogo/`), com configuracoes, descobertas, historico, notificacoes e metadados de midias protegidos em repouso via AES-256-GCM (Android Keystore) e backup offline `.bvbackup` com suporte a Mesclar/Substituir em Configuracoes. Consulte os detalhes completos em [README-armazenamento-e-backup.md](README-armazenamento-e-backup.md).
 
-Ao salvar, fotos e audios sao copiados para `filesDir/accounts/<chave>/` em
-subpastas por tipo, ano e mes. Um JSON junto ao arquivo registra data,
-especie reconhecida e localizacao quando o Android a fornece. Se o GPS
-responder mas nao houver nome da cidade, ficam as coordenadas. Descobertas,
-historico e grafico das ultimas 24 horas usam apenas esses dados locais.
+Para compilar com o endpoint opcional de **Adicionar imagem** e **Reportar imagem** (Cloudflare Worker), informe `-PBIOVISION_CONTRIBUTIONS_API_URL=https://seu-worker.workers.dev` (ou a variavel de ambiente equivalente). Sem essa configuracao, o app exibe aviso claro e nao simula envios; detalhes de deploy e revisao estao em [../../docs/contribuicoes-e-revisao-imagens.md](../../docs/contribuicoes-e-revisao-imagens.md).
 
-As fotos de referencia do catalogo nao fazem parte do APK: seus caminhos
-estao no SQLite, e a imagem e obtida do Cloudflare quando necessario.
+As fotos de referencia do catalogo nao fazem parte do APK: seus caminhos estao no SQLite, e a imagem e obtida do Cloudflare quando necessario (com sobreposicao somente para contribuicoes aprovadas pela equipe).
 
 Para acessar o catalogo em uma ViewModel:
 
