@@ -1,0 +1,39 @@
+# Exemplo de configuração do Cloudflare Worker para recebimento e revisão de imagens do BioVision.
+# Copie este arquivo para `wrangler.toml` (não comite segredos nem tokens reais).
+#
+# Pré-requisitos de deploy:
+#   1. Crie o bucket R2:
+#        wrangler r2 bucket create biovision-contributions
+#        wrangler r2 bucket create biovision-contributions-preview
+#   2. Defina os segredos obrigatórios (nunca escreva tokens neste arquivo):
+#        wrangler secret put ADMIN_TOKEN
+#        wrangler secret put RATE_LIMIT_SALT
+#   3. Faça deploy:
+#        wrangler deploy
+
+name = "biovision-contributions-worker"
+main = "src/index.mjs"
+compatibility_date = "2025-01-01"
+
+# Binding do bucket R2 que separa estritamente:
+#   - pending/media/ e pending/contributions/ e pending/reports/ (nunca públicos)
+#   - reviewed/contributions/ e reviewed/reports/ (histórico de revisão)
+#   - approved/media/ e approved/manifest.json (única área pública, gerada somente por aprovação admin)
+#   - ratelimit/ (contadores transitórios por hash truncado de IP, sem IP em texto plano)
+[[r2_buckets]]
+binding = "CONTRIBUTIONS_BUCKET"
+bucket_name = "biovision-contributions"
+preview_bucket_name = "biovision-contributions-preview"
+
+[vars]
+# Máximo de envios/relatos por hora por hash truncado de IP (padrão: 15)
+RATE_LIMIT_MAX_PER_HOUR = "15"
+
+# Opcional: URL base pública usada ao montar `imageUrl` no approved/manifest.json.
+# Se omitida ou vazia, o Worker usa `<origin>/v1/approved-media/<arquivo>`.
+# Exemplo com domínio próprio: "https://contribuicoes.seudominio.org/v1/approved-media"
+PUBLIC_MEDIA_BASE_URL = ""
+
+# Segredos configurados via `wrangler secret put` (NÃO coloque valores aqui):
+# - ADMIN_TOKEN: token aleatório forte (ex.: 48+ bytes hex/base64url) para rotas /v1/admin/*
+# - RATE_LIMIT_SALT: sal aleatório opcional para o hash transitório de IP no rate-limiting
