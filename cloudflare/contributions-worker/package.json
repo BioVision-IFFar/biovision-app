@@ -1,0 +1,14 @@
+{
+  "name": "biovision-contributions-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker + R2 backend for BioVision image contributions, abuse protection, reporting, and manual administrative review.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

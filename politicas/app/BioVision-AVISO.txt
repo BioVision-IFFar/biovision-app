@@ -1,0 +1,33 @@
+BioVision - licenca do material proprio
+Copyright (C) 2026 Equipe BioVision
+Decisao da equipe: 3 de outubro de 2026.
+SPDX-License-Identifier: GPL-3.0-only
+
+O codigo original e as contribuicoes originais da equipe, no limite dos direitos
+que a equipe detem, sao licenciados sob a GNU General Public License, versao 3,
+somente essa versao. Preserve tambem os creditos e avisos individuais existentes.
+
+Voce pode copiar, modificar e redistribuir esse material, inclusive comercialmente,
+cumprindo a GPL. Ao distribuir, preserve avisos, informe modificacoes e forneca
+o codigo correspondente conforme a licenca. O software e fornecido sem garantia,
+incluindo garantias de comercializacao ou adequacao a uma finalidade, nos limites
+da lei e conforme as secoes 15 e 16 da GPL. O texto integral esta nesta consulta.
+
+A organizacao oficial e https://github.com/BioVision-IFFar.
+Forks e pull requests sao o fluxo recomendado de colaboracao, nao uma obrigacao
+de contribuir ao repositorio original nem uma proibicao de copias. Uma versao
+modificada nao deve ser apresentada como publicacao oficial ou apoio da equipe.
+
+YOLO, BirdNET, bibliotecas, fotos, textos, diagramas e pesos pre-treinados de
+terceiros conservam suas licencas originais. A equipe declara GPL-3.0-only para
+suas contribuicoes originais nos modelos BioVision; a origem e os direitos dos
+pesos exatos ainda precisam de verificacao. Este aviso nao concede direitos sobre
+material de terceiros nem afirma que todo APK seja exclusivamente GPL.
+
+GPLv3 e AGPLv3 possuem uma regra especifica de combinacao na secao 13. Isso nao
+remove as exigencias AGPL aplicaveis do YOLO nem a licenca CC BY-NC-SA 4.0 dos
+pesos BirdNET. A compatibilidade da integracao e distribuicao completa precisa
+ser revisada antes de uma publicacao. Fotos sem autorizacao nao sao regularizadas
+por este aviso.
+
+Fonte da GPL: https://www.gnu.org/licenses/gpl-3.0.html

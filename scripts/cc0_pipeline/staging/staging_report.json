@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-27T14:06:47Z",
+  "url_mode": "r2-staging",
+  "public_base_url": "https://biovision-images.pedrohenriquetoazza.workers.dev",
+  "r2_prefix": "/cc0",
+  "db_validation": {
+    "schema_matches_source": true,
+    "integrity_check": "ok",
+    "user_version": 1,
+    "room_identity_hash": "b272546df124d77068d08520d05639bc",
+    "species_count": 876,
+    "distinct_db_image_urls": 1752,
+    "missing_credit_keys": 0
+  },
+  "db_row_updates_applied": 20,
+  "credits_total_entries": 1752,
+  "runtime_status_counts": {
+    "direitos_verificados": 20,
+    "fonte_localizada": 24,
+    "pendente": 1708
+  },
+  "checkpoint_audit_status_counts": {
+    "verified_cc0": 20
+  },
+  "verified_provider_counts": {
+    "gbif": 1,
+    "inaturalist": 19
+  },
+  "verified_license_counts": {
+    "CC0-1.0": 20
+  },
+  "r2_upload_files_count": 20,
+  "manual_review_items": [],
+  "artifacts": {
+    "credits_inventory": "credits_inventory.json",
+    "staging_db": "biovision_species.staging.db",
+    "species_catalog_gz": "species_catalog.staging.json.gz",
+    "inventario_staging_csv": "inventario.staging.csv",
+    "r2_upload_manifest": "r2_upload_manifest.json"
+  }
+}

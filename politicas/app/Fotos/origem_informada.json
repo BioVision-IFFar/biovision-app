@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-10-02",
+  "statement_by": "Equipe BioVision",
+  "claim": "A grande maioria das fotos e de origem BioTrove",
+  "verified_for_each_catalog_file": false,
+  "reason": "O catalogo atual nao guarda photo_id, autor e licenca originais para a maioria dos arquivos.",
+  "known_other_references": "28 citacoes WikiAves preservadas; nao foram substituidas pelo relato geral BioTrove.",
+  "next_evidence": "Manifesto de aquisicao/download com photo_id ou URL original, atribuicao, licenca e hash de cada foto.",
+  "does_not_grant_reuse_permission": true
+}

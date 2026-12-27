@@ -1,0 +1,26 @@
+{
+  "reviewed_at": "2026-10-03",
+  "ready_to_publish": false,
+  "owner": "Equipe BioVision",
+  "code_license": "GPL-3.0-only",
+  "provisional_contact": "biovision.iffar@gmail.com",
+  "contact_confirmed": false,
+  "requirements": [
+    {"id": "own-license", "platform": "GitHub and Play Store", "status": "selected_and_documented", "action": "GPL-3.0-only escolhida pela equipe em 2026-10-03 para seu material original; LICENSE e escopo presentes localmente e incluidos nos assets gerados. Novo APK depende de resolver os erros de compilacao registrados em validacao.json. Preservar direitos e avisos dos titulares; nenhuma cessao de copyright presumida."},
+    {"id": "combined-distribution", "platform": "GitHub and Play Store", "status": "blocked", "action": "Revisar integracao e codigo correspondente do YOLO AGPL, regras da secao 13 GPLv3/AGPLv3, pesos BirdNET CC BY-NC-SA e bibliotecas/servicos. Nao declarar APK/site exclusivamente GPL nem presumir que selecionar a licenca regulariza o pacote."},
+    {"id": "photo-rights", "platform": "GitHub and Play Store", "status": "blocked", "action": "Verificar autoria, fonte, licenca e direito de redistribuir cada foto/diagrama; nao basta afirmar origem BioTrove."},
+    {"id": "training", "platform": "GitHub and Play Store", "status": "pending", "action": "Documentar corpus/subconjunto, origem, licencas, splits, pesos e conversao; evitar alegacoes de acuracia sem evidencia."},
+    {"id": "notices", "platform": "GitHub and Play Store", "status": "collected_review_pending", "action": "15 avisos binarios e 13 textos de fontes oficiais, com hashes/fontes e consulta offline no app. Revisar completude e direitos dos pesos; coleta nao certifica toda a cadeia."},
+    {"id": "privacy-contact", "platform": "Play Store", "status": "blocked", "action": "Confirmar o contato provisoriamente mantido ou substituir; manter identificacao da Equipe BioVision."},
+    {"id": "public-policy", "platform": "Play Store", "status": "exported_not_deployed", "action": "HTML publico pt/en/es exportado em politica-publica; hospedar em URL acessivel e estavel com contato validado. Nenhuma publicacao online foi feita."},
+    {"id": "data-safety", "platform": "Play Store", "status": "draft_review_pending", "action": "Matriz seguranca-dos-dados.csv preparada para revisao dos SDKs e transferencias; preencher no Console apos conferir Cloudflare/Google. Nao foi submetida."},
+    {"id": "android-source", "platform": "GitHub", "status": "pending", "action": "Disponibilizar fonte Android e instrucoes correspondentes; repositorio informado atualmente cobre site."},
+    {"id": "target-api", "platform": "Play Store", "status": "implemented", "current_target": 36, "minimum_sdk": 24, "required_target_for_new_smartphone_submissions": 36, "action": "AGP 8.11.1 e wrapper Gradle 8.13; APK e AAB compilados, com testes unitarios/instrumentados. Validar demais comportamentos em aparelhos reais.", "source": "https://support.google.com/googleplay/android-developer/answer/11926878"},
+    {"id": "native-16kb", "platform": "Play Store", "status": "static_and_emulator_smoke_passed", "action": "10 bibliotecas 64 bits sem problemas ELF/ZIP; AAB declara PAGE_ALIGNMENT_16K. Camera nativa e inferencias BirdNET, imagem e YOLO passaram em emulador API 37 com paginas 16 KB. Nao certifica todos os aparelhos ou acuracia.", "source": "https://developer.android.com/guide/practices/page-sizes"},
+    {"id": "release-signing", "platform": "Play Store", "status": "aab_generated_unsigned", "action": "AAB release gerado sem assinatura. Configuracao por variaveis BIOVISION_UPLOAD_* pronta; equipe deve fornecer chave protegida e configurar Play App Signing. Nenhuma chave de producao foi criada."},
+    {"id": "permissions-background", "platform": "Play Store", "status": "pending", "action": "Validar negacao/revogacao, seletor de arquivos, camera, microfone, localizacao, notificacoes e foreground services."},
+    {"id": "developer-testing", "platform": "Play Store", "status": "pending", "action": "Confirmar tipo/identidade da conta e regras aplicaveis; novas contas pessoais abrangidas exigem 12 testers continuamente inscritos por 14 dias.", "source": "https://support.google.com/googleplay/android-developer/answer/14151465"},
+    {"id": "listing", "platform": "Play Store", "status": "pending", "action": "Classificacao etaria, publico-alvo, anuncios, suporte, capturas reais e descricao sem alegacoes cientificas infundadas."},
+    {"id": "secrets", "platform": "GitHub", "status": "pending", "action": "Inspecionar estado atual e historico antes de publicar; excluir chaves, credenciais, midias privadas, dados de usuarios e historico documental local."}
+  ]
+}

@@ -1,0 +1,5 @@
+# Ignore downloaded binary media files to keep Git history lightweight.
+# Manifests, credits_inventory.json, staging SQLite DB, and reports stay trackable.
+media/
+*.part
+*.tmp

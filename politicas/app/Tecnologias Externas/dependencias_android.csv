@@ -1,0 +1,40 @@
+﻿scope,group,artifact,version,licenses_from_resolved_release_metadata,status
+implementation,io.noties.markwon,core,4.6.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.work,work-runtime-ktx,2.10.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.core,core-ktx,1.13.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.lifecycle,lifecycle-runtime-ktx,2.8.4,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.lifecycle,lifecycle-viewmodel-compose,2.8.4,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.activity,activity-compose,1.9.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.compose,compose-bom,2024.06.00,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.compose.ui,ui,,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.compose.ui,ui-graphics,,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.compose.ui,ui-tooling-preview,,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.compose.material3,material3,,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.compose.material,material-icons-extended,,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.navigation,navigation-compose,2.7.7,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.room,room-runtime,2.6.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.room,room-ktx,2.6.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,com.google.code.gson,gson,2.11.0,"[{""name"": ""Apache-2.0"", ""url"": ""https://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,io.coil-kt,coil-compose,2.6.0,"[{""name"": ""The Apache License, Version 2.0"", ""url"": ""https://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.exifinterface,exifinterface,1.4.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,com.google.ai.edge.litert,litert,1.4.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,com.microsoft.onnxruntime,onnxruntime-android,1.23.2,"[{""name"": ""MIT License"", ""url"": ""https://opensource.org/licenses/MIT""}]",metadata_only_not_distribution_clearance
+implementation,androidx.media3,media3-transformer,1.5.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.media3,media3-effect,1.5.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,com.github.wendykierp,JTransforms,3.2,"[{""name"": ""BSD 2-Clause"", ""url"": ""http://opensource.org/licenses/BSD-2-Clause""}]",metadata_only_not_distribution_clearance
+implementation,com.google.android.gms,play-services-location,21.3.0,"[{""name"": ""Android Software Development Kit License"", ""url"": ""https://developer.android.com/studio/terms.html""}]",metadata_only_not_distribution_clearance
+implementation,org.jetbrains.kotlinx,kotlinx-coroutines-play-services,1.8.1,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""https://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.camera,camera-core,1.4.2,"[{""name"": ""BSD License"", ""url"": ""https://chromium.googlesource.com/libyuv/libyuv/+/refs/heads/main/README.chromium""}, {""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.camera,camera-camera2,1.4.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.camera,camera-lifecycle,1.4.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.camera,camera-video,1.4.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.camera,camera-view,1.4.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+implementation,androidx.camera,camera-extensions,1.4.2,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+debugImplementation,androidx.compose.ui,ui-tooling,,[],metadata_only_not_distribution_clearance
+debugImplementation,androidx.compose.ui,ui-test-manifest,,[],metadata_only_not_distribution_clearance
+testImplementation,junit,junit,4.13.2,"[{""name"": ""Eclipse Public License 1.0"", ""url"": ""http://www.eclipse.org/legal/epl-v10.html""}]",metadata_only_not_distribution_clearance
+androidTestImplementation,androidx.test.ext,junit,1.2.1,[],metadata_only_not_distribution_clearance
+androidTestImplementation,androidx.test.espresso,espresso-core,3.7.0,[],metadata_only_not_distribution_clearance
+androidTestImplementation,androidx.compose,compose-bom,2024.06.00,"[{""name"": ""The Apache Software License, Version 2.0"", ""url"": ""http://www.apache.org/licenses/LICENSE-2.0.txt""}]",metadata_only_not_distribution_clearance
+androidTestImplementation,androidx.compose.ui,ui-test-junit4,,[],metadata_only_not_distribution_clearance
+ksp,androidx.room,room-compiler,2.6.1,[],metadata_only_not_distribution_clearance

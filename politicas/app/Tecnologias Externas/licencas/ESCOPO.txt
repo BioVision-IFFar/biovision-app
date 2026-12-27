@@ -1,0 +1,11 @@
+Textos desta pasta sao avisos/licencas de terceiros, nao a licenca geral do BioVision.
+A equipe escolheu GPL-3.0-only para material proprio em 2026-10-03.
+O texto geral esta no LICENSE da raiz, nao substitui estes textos de terceiros.
+
+Preservar textos originais e registrar fonte, versao e hash em fontes.json.
+Nao declarar toda a distribuicao regularizada por existir uma licenca generica.
+Rever tambem pesos de modelos, arquivos binarios e dependencias transitivas.
+Os termos de SDKs/servicos Google nao sao convertidos em Apache por esta pasta.
+
+As fotos possuem inventario e provas separados em app/Fotos.
+O detector de bovinos e outras bibliotecas do site ficam no escopo Site.
