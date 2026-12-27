@@ -1,0 +1,19 @@
+{
+  "apk": "C:\\work\\biovision-app\\mobile\\android\\app\\build-notifications\\outputs\\apk\\debug\\app-debug.apk",
+  "native_64bit_libraries": 10,
+  "alignment_issues": 0,
+  "runtime_on_16kb_device_tested": true,
+  "aab_64bit_libraries": 10,
+  "aab_elf_alignment_issues": 0,
+  "aab_signature_block_present": false,
+  "instrumentation_tests": 10,
+  "instrumentation_report_sha256": "30beae2f19cdc88ef35138cb472b32bf5c6589c25072f3e59bb73fe09adc52ad",
+  "device_test_scope": "Emulator smoke tests; not wildlife accuracy or all physical devices",
+  "runtime_components": 147,
+  "runtime_configuration": "releaseRuntimeClasspath",
+  "native_binary_variant": "debug",
+  "original_runtime_notices": 15,
+  "upstream_license_snapshots": 13,
+  "own_license_decided": false,
+  "ready_to_publish": false
+}

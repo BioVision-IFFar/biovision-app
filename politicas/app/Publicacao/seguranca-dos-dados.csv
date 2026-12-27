@@ -1,0 +1,9 @@
+categoria,origem,tratamento_no_app,transferencia_externa,avaliacao_Play_Console,evidencia
+Nome,Nome escolhido no primeiro uso,Preferencias locais,Nao identificada na versao atual,Nao confundir tratamento local com coleta fora do dispositivo,LocalUserSettings
+Fotos videos audios,Captura ou seletor Android,Arquivos privados e inferencia local,Nao identificada para servidor da equipe,Verificar exportacao iniciada pelo usuario e SDKs,Recognizers e armazenamento privado
+Descobertas e resultados,Inferencias,Historico local,Nao identificada para servidor da equipe,Sem conta perfil publico ou feed,Repositories locais
+Localizacao precisa aproximada,Permissao e provedor do aparelho,Associacao a registros e filtros,Possivel no provedor Google ou Geocoder,Decisao pendente de verificar provedor configurado e comportamento real,Play Services Location e Geocoder
+Metadados de fotos,ExifInterface,Leitura local de camera exposicao data GPS,Exportacoes podem conter metadados,Confirmar divulgacao e fluxo de exportacao,PhotoExifReader
+IP e recursos solicitados,Conexoes internet,Downloads de modelos e imagens,Cloudflare recebe informacoes tecnicas,Verificar finalidade retencao contratos e declaracao aplicavel,ModelDownloadManager e Coil
+Identificadores e diagnosticos SDKs,Dependencias externas,Comportamento depende das bibliotecas,Auditoria dinamica nao realizada,Nao marcar automaticamente nenhum dado coletado,Inventario runtime-licencas.json
+Notificacoes e tarefas,Downloads e reconhecimentos,Historico e WorkManager locais,Nao identificada para servidor da equipe,Sem push remoto nesta versao,Historico local e notifications

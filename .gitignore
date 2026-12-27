@@ -1,0 +1,54 @@
+# Android / Gradle
+.gradle/
+.gradle-*/
+build/
+build-*/
+*/build/
+local.properties
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+
+# Server
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.pfx
+
+# Local caches, test media and previous app versions are not publication sources.
+/.android-local/
+/.gradle-local/
+/output/
+/tmp/
+/versoes/
+/design/
+politicas/**/Comprovantes/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# App outputs
+*.apk
+*.aab
+
+# Local ML conversion workspace. The original PyTorch checkpoint is never bundled in the APK.
+ml/image-classifier/source/
+ml/image-classifier/.venv/
+ml/image-classifier/artifacts/
+
+# Previous policy drafts are retained locally, not published as current policy.
+politicas/historico-local.zip

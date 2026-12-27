@@ -1,0 +1,4 @@
+// Isolate validation output from Android Studio builds using the default directory.
+allprojects {
+    layout.buildDirectory.set(layout.projectDirectory.dir('build-notifications'))
+}

@@ -1,0 +1,220 @@
+[
+  {
+    "file": "Media3-1.5.1-LICENSE.txt",
+    "component": "AndroidX Media3 Transformer/Effect 1.5.1",
+    "source": "https://raw.githubusercontent.com/androidx/media/1.5.1/LICENSE",
+    "checked_at": "2026-10-03",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "artefato-de11028feaecc2bdc838.txt",
+    "component": "androidx.camera:camera-camera2:1.4.2",
+    "source": "camera-camera2-1.4.2.aar!META-INF/androidx/camera/camera-camera2/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-9f56dcc74df7e4bc648c.txt",
+    "component": "androidx.camera:camera-core:1.4.2",
+    "source": "camera-core-1.4.2.aar!META-INF/androidx/camera/camera-core/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-b083953186d5fd9d87a6.txt",
+    "component": "androidx.camera:camera-extensions:1.4.2",
+    "source": "camera-extensions-1.4.2.aar!META-INF/androidx/camera/camera-extensions/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-eb196aec24b5b5ac1278.txt",
+    "component": "androidx.camera:camera-lifecycle:1.4.2",
+    "source": "camera-lifecycle-1.4.2.aar!META-INF/androidx/camera/camera-lifecycle/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-222b6e127097094a9bed.txt",
+    "component": "androidx.camera:camera-video:1.4.2",
+    "source": "camera-video-1.4.2.aar!META-INF/androidx/camera/camera-video/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-3b6787d7dfbd8561333a.txt",
+    "component": "androidx.camera:camera-view:1.4.2",
+    "source": "camera-view-1.4.2.aar!META-INF/androidx/camera/camera-view/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-5809019a426bcabff4a5.txt",
+    "component": "androidx.exifinterface:exifinterface:1.4.2",
+    "source": "exifinterface-1.4.2.aar!META-INF/androidx/exifinterface/exifinterface/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-0c12e09c33a0e822afc4.txt",
+    "component": "androidx.work:work-runtime:2.10.1",
+    "source": "work-runtime-2.10.1.aar!META-INF/androidx/work/work-runtime/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-eedd8f4d4eca78644fe3.txt",
+    "component": "androidx.work:work-runtime-ktx:2.10.1",
+    "source": "work-runtime-ktx-2.10.1.aar!META-INF/androidx/work/work-runtime-ktx/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-458e3ad8daac9430a28c.txt",
+    "component": "com.atlassian.commonmark:commonmark:0.13.0",
+    "source": "commonmark-0.13.0.jar!META-INF/LICENSE.txt",
+    "sha256": "4c1ea7a8104cd00a7e62b794cc317aedca2e68c647048b5f546fc7388dddd306",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-9977a501ea673c232526.txt",
+    "component": "com.google.ai.edge.litert:litert:1.4.2",
+    "source": "litert-1.4.2.aar!LICENSE",
+    "sha256": "71c6915d04265772a0339bed47276942c678b45cc01534210ebe6984fd1aec65",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-3640bf6c23c92d42b14e.txt",
+    "component": "com.google.ai.edge.litert:litert-api:1.4.2",
+    "source": "litert-api-1.4.2.aar!LICENSE",
+    "sha256": "71c6915d04265772a0339bed47276942c678b45cc01534210ebe6984fd1aec65",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-47da71e868b8ce047443.txt",
+    "component": "com.squareup.okhttp3:okhttp:4.12.0",
+    "source": "okhttp-4.12.0.jar!okhttp3/internal/publicsuffix/NOTICE",
+    "sha256": "8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-5e5ff1d45dfed281f2c1.txt",
+    "component": "junit:junit:4.13.2",
+    "source": "junit-4.13.2.jar!LICENSE-junit.txt",
+    "sha256": "9648bb2891b9813970bddb68d4be8a5e6ec8280d0180a53dfb29236b579c55bb",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "artefato-3dd654da078bdfb30625.txt",
+    "component": "org.hamcrest:hamcrest-core:1.3",
+    "source": "hamcrest-core-1.3.jar!LICENSE.txt",
+    "sha256": "1cde867cab5c8e842929da5391cef98b4017314822270e934e8e2eef3767c666",
+    "scope": "notice_from_resolved_runtime_artifact"
+  },
+  {
+    "file": "ONNX-Runtime-1.23.2-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  },
+  {
+    "file": "ONNX-Runtime-1.23.2-ThirdPartyNotices.txt",
+    "source": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/ThirdPartyNotices.txt",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc"
+  },
+  {
+    "file": "Ultralytics-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+  },
+  {
+    "file": "BirdNET-Analyzer-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/birdnet-team/BirdNET-Analyzer/main/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "a23f7ac1030c68a8fdb5967319f71d2de2f38184359730f8e4f736910a576c64"
+  },
+  {
+    "file": "CC-BY-NC-SA-4.0.txt",
+    "source": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd"
+  },
+  {
+    "file": "JTransforms-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/wendykierp/JTransforms/master/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "2b9588854a098a37717b440cff343f80aa7aa40f1cb45fdf0850ef0bab271fa9"
+  },
+  {
+    "file": "Markwon-4.6.2-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/noties/Markwon/v4.6.2/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+  },
+  {
+    "file": "Coil-2.6.0-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/coil-kt/coil/2.6.0/LICENSE.txt",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "5b8507b42497bbb61ed59a11974da52e47d5c143476ad957cc997345184b7260"
+  },
+  {
+    "file": "Gson-2.11.0-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/google/gson/gson-parent-2.11.0/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "LiteRT-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/google-ai-edge/LiteRT/main/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "file": "JLargeArrays-LICENSE.txt",
+    "source": "https://gitlab.com/visnow.org/JLargeArrays/-/raw/JLargeArrays-1.7/LICENSE",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "5e0cce04166183605176743bdda4f5aeae94345f62b9313270f0d965f9514968"
+  },
+  {
+    "file": "OkHttp-4.12.0-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/square/okhttp/parent-4.12.0/LICENSE.txt",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "Okio-3.8.0-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/square/okio/parent-3.8.0/LICENSE.txt",
+    "checked_at": "2026-10-02",
+    "scope": "upstream_license_snapshot",
+    "status": "retrieved_not_a_project_license",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+]

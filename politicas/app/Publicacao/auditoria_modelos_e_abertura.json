@@ -1,0 +1,17 @@
+{
+  "birdnet_hashes": {
+    "C:\\work\\biovision-app\\mobile\\android\\app\\src\\main\\assets\\models\\birdnet\\acoustic_model_v2.4_fp32.tflite": "55f3e4055b1a13bfa9a2452731d0d34f6a02d6b775a334362665892794165e4c",
+    "C:\\work\\biovision-iffar-source\\models\\birdnet\\acoustic_model_v2.4_fp32.tflite": "55f3e4055b1a13bfa9a2452731d0d34f6a02d6b775a334362665892794165e4c"
+  },
+  "birdnet_app_site_identical": true,
+  "apk_audited": "C:\\work\\biovision-app\\mobile\\android\\app\\build-notifications\\outputs\\apk\\debug\\app-debug.apk",
+  "apk_license_notice_named_entries": [
+    "LICENSE-junit.txt",
+    "okhttp3/internal/publicsuffix/NOTICE"
+  ],
+  "welcome_photo": {
+    "source_url": "https://unsplash.com/photos/a-colorful-toucan-bird-perches-on-a-cage-pwb4kpKJv0k",
+    "comparison_status": "not_compared",
+    "error": "403 Client Error: Forbidden for url: https://unsplash.com/photos/a-colorful-toucan-bird-perches-on-a-cage-pwb4kpKJv0k"
+  }
+}

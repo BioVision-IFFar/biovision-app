@@ -1,0 +1,18 @@
+Componente: BirdNET acoustic_model_v2.4_fp32.tflite, versao 2.4 FP32.
+Titulares/projeto: Cornell Lab of Ornithology e Chemnitz University of Technology.
+Fonte de licenciamento: https://github.com/birdnet-team/BirdNET-Analyzer#license
+Licenca declarada dos modelos: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+Texto: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+O arquivo desta distribuicao corresponde a mesma copia local usada no site:
+SHA-256 55f3e4055b1a13bfa9a2452731d0d34f6a02d6b775a334362665892794165e4c.
+Nao foi reivindicada autoria dos pesos pela Equipe BioVision nem uma relicenca deles.
+Codigo do BirdNET Analyzer possui MIT, que nao substitui a licenca dos modelos.
+
+Referencia cientifica: Kahl, S.; Wood, C. M.; Eibl, M.; Klinck, H. (2021).
+BirdNET: A deep learning solution for avian diversity monitoring.
+Ecological Informatics, 61, 101236.
+
+Este aviso trata dos pesos BirdNET, nao da licenca do codigo proprio BioVision.
+A equipe escolheu GPL-3.0-only para seu material original; essa escolha nao muda
+a licenca CC BY-NC-SA 4.0 deste modelo nem resolve a compatibilidade do pacote.

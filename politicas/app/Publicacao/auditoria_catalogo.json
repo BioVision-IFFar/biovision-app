@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-02",
+  "scope": "All catalog references; metadata inventory, not full original-source clearance",
+  "android_database_sha256": "828cce2016d485b769e3745b965a391f5dc77185666300e4e63ee9ca63e2b9de",
+  "github_dump_sha256": "f910960c2fbe48a1fa060646997988b691e0ab6fcad7c699d348c3d4ed417db2",
+  "android": {
+    "species": 876,
+    "classes": {
+      "Aves": 711,
+      "Mammalia": 165
+    },
+    "image_references": 4537,
+    "unique_image_urls": 1752,
+    "references_with_credit_text": 29,
+    "references_without_credit_text": 4508,
+    "unique_images_with_reference": 29,
+    "unique_images_without_reference": 1723,
+    "wikiaves_reference_occurrences": 28,
+    "generic_non_author_titles": 1,
+    "by_field": {
+      "imagem": {
+        "references": 869,
+        "with_recorded_reference": 14,
+        "distinct_urls": 869
+      },
+      "im_habitat": {
+        "references": 0,
+        "with_recorded_reference": 0,
+        "distinct_urls": 0
+      },
+      "im_morfologia": {
+        "references": 868,
+        "with_recorded_reference": 15,
+        "distinct_urls": 868
+      },
+      "im_conservacao": {
+        "references": 0,
+        "with_recorded_reference": 0,
+        "distinct_urls": 0
+      },
+      "im_reino": {
+        "references": 876,
+        "with_recorded_reference": 0,
+        "distinct_urls": 1
+      },
+      "im_filo": {
+        "references": 876,
+        "with_recorded_reference": 0,
+        "distinct_urls": 1
+      },
+      "im_classe": {
+        "references": 876,
+        "with_recorded_reference": 0,
+        "distinct_urls": 2
+      },
+      "im_ordem": {
+        "references": 172,
+        "with_recorded_reference": 0,
+        "distinct_urls": 11
+      }
+    }
+  },
+  "github_site": {
+    "species": 876,
+    "classes": {
+      "Aves": 711,
+      "Mammalia": 165
+    },
+    "image_references": 4537,
+    "unique_image_urls": 1752,
+    "references_with_credit_text": 29,
+    "references_without_credit_text": 4508,
+    "unique_images_with_reference": 29,
+    "unique_images_without_reference": 1723,
+    "wikiaves_reference_occurrences": 28,
+    "generic_non_author_titles": 1,
+    "by_field": {
+      "imagem": {
+        "references": 869,
+        "with_recorded_reference": 14,
+        "distinct_urls": 869
+      },
+      "im_habitat": {
+        "references": 0,
+        "with_recorded_reference": 0,
+        "distinct_urls": 0
+      },
+      "im_morfologia": {
+        "references": 868,
+        "with_recorded_reference": 15,
+        "distinct_urls": 868
+      },
+      "im_conservacao": {
+        "references": 0,
+        "with_recorded_reference": 0,
+        "distinct_urls": 0
+      },
+      "im_reino": {
+        "references": 876,
+        "with_recorded_reference": 0,
+        "distinct_urls": 1
+      },
+      "im_filo": {
+        "references": 876,
+        "with_recorded_reference": 0,
+        "distinct_urls": 1
+      },
+      "im_classe": {
+        "references": 876,
+        "with_recorded_reference": 0,
+        "distinct_urls": 2
+      },
+      "im_ordem": {
+        "references": 172,
+        "with_recorded_reference": 0,
+        "distinct_urls": 11
+      }
+    }
+  },
+  "site_android_differing_species": 0,
+  "site_android_differences_sample": [],
+  "local_visual_assets": 16,
+  "assets_with_embedded_credit_metadata": 0
+}

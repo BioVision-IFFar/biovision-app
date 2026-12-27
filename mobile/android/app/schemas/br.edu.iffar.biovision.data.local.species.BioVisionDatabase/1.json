@@ -1,0 +1,190 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "b272546df124d77068d08520d05639bc",
+    "entities": [
+      {
+        "tableName": "especie",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`especie` TEXT NOT NULL, `imagem` TEXT, `reino` TEXT NOT NULL, `filo` TEXT NOT NULL, `classe` TEXT NOT NULL, `ordem` TEXT NOT NULL, `familia` TEXT NOT NULL, `genero` TEXT NOT NULL, `habitat` TEXT NOT NULL, `im_habitat` TEXT, `morfologia` TEXT NOT NULL, `im_morfologia` TEXT, `reproducao` TEXT NOT NULL, `conservacao` TEXT NOT NULL, `im_conservacao` TEXT, `carac_reino` TEXT, `im_reino` TEXT, `nomes` TEXT NOT NULL, `carac_filo` TEXT, `im_filo` TEXT, `carac_classe` TEXT, `im_classe` TEXT, `carac_ordem` TEXT, `im_ordem` TEXT, `title_imagem` TEXT, `title_im_habitat` TEXT, `title_im_morfologia` TEXT, PRIMARY KEY(`especie`))",
+        "fields": [
+          {
+            "fieldPath": "scientificName",
+            "columnName": "especie",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "imagem",
+            "columnName": "imagem",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "reino",
+            "columnName": "reino",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filo",
+            "columnName": "filo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "classe",
+            "columnName": "classe",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordem",
+            "columnName": "ordem",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "familia",
+            "columnName": "familia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "genero",
+            "columnName": "genero",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "habitat",
+            "columnName": "habitat",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "habitatImage",
+            "columnName": "im_habitat",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "morfologia",
+            "columnName": "morfologia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "morphologyImage",
+            "columnName": "im_morfologia",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "reproducao",
+            "columnName": "reproducao",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conservacao",
+            "columnName": "conservacao",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conservationImage",
+            "columnName": "im_conservacao",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "kingdomDescription",
+            "columnName": "carac_reino",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "kingdomImage",
+            "columnName": "im_reino",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "nomes",
+            "columnName": "nomes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "phylumDescription",
+            "columnName": "carac_filo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "phylumImage",
+            "columnName": "im_filo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "classDescription",
+            "columnName": "carac_classe",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "classImage",
+            "columnName": "im_classe",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "orderDescription",
+            "columnName": "carac_ordem",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "orderImage",
+            "columnName": "im_ordem",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "imageTitle",
+            "columnName": "title_imagem",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "habitatImageTitle",
+            "columnName": "title_im_habitat",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "morphologyImageTitle",
+            "columnName": "title_im_morfologia",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "especie"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b272546df124d77068d08520d05639bc')"
+    ]
+  }
+}
